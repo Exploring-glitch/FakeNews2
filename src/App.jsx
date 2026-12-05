@@ -32,11 +32,11 @@ const newsItems = [
 ];
 
 const inputOptions = [
-  { key: 'Text', label: 'Text', icon: <TextFieldsIcon fontSize="small" />, placeholder: 'Paste a news text or headline here...' },
-  { key: 'Vdo', label: 'Vdo', icon: <MovieIcon fontSize="small" />, placeholder: 'Paste a video link or video title...' },
-  { key: 'Audio', label: 'Audio', icon: <AudiotrackIcon fontSize="small" />, placeholder: 'Paste an audio link or describe the audio clip...' },
-  { key: 'Images/ss', label: 'Images/ss', icon: <ImageIcon fontSize="small" />, placeholder: 'Paste image/screenshot link or describe it...' },
-  { key: 'Link', label: 'Link', icon: <LinkIcon fontSize="small" />, placeholder: 'Paste a news link here...' },
+  { key: 'Text', label: 'Text', icon: <TextFieldsIcon fontSize="small" />, placeholder: 'Paste a news text or headline here...', color: '#e7ebff' },
+  { key: 'Vdo', label: 'Vdo', icon: <MovieIcon fontSize="small" />, placeholder: 'Paste a video link or video title...', color: '#ffe7f1' },
+  { key: 'Audio', label: 'Audio', icon: <AudiotrackIcon fontSize="small" />, placeholder: 'Paste an audio link or describe the audio clip...', color: '#fff7e2' },
+  { key: 'Images/ss', label: 'Images/ss', icon: <ImageIcon fontSize="small" />, placeholder: 'Paste image/screenshot link or describe it...', color: '#e8fbf3' },
+  { key: 'Link', label: 'Link', icon: <LinkIcon fontSize="small" />, placeholder: 'Paste a news link here...', color: '#eaf8ff' },
 ];
 
 const floatingPopups = [
@@ -211,9 +211,10 @@ function App() {
                   borderRadius: 999,
                   px: 2,
                   borderColor: '#ecd9ea',
-                  bgcolor: selected === option.key ? 'primary.main' : '#fff',
+                  bgcolor: selected === option.key ? 'primary.main' : option.color,
                   color: selected === option.key ? '#fff' : '#6f6a8f',
                   boxShadow: 'none',
+                  '&:hover': { bgcolor: selected === option.key ? 'primary.main' : option.color },
                 }}
               >
                 {option.label}
