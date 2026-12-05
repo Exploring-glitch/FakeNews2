@@ -34,18 +34,18 @@ const newsItems = [
 
 const inputOptions = [
   { key: 'Text', label: 'Text', icon: <TextFieldsIcon fontSize="small" />, placeholder: 'Paste a news text or headline here...', color: '#e7ebff' },
-  { key: 'Vdo', label: 'Vdo', icon: <MovieIcon fontSize="small" />, placeholder: 'Paste a video link or video title...', color: '#ffe7f1' },
+  { key: 'Video', label: 'Video', icon: <MovieIcon fontSize="small" />, placeholder: 'Paste a video link or video title...', color: '#ffe7f1' },
   { key: 'Audio', label: 'Audio', icon: <AudiotrackIcon fontSize="small" />, placeholder: 'Paste an audio link or describe the audio clip...', color: '#fff7e2' },
-  { key: 'Images/ss', label: 'Images/ss', icon: <ImageIcon fontSize="small" />, placeholder: 'Paste image/screenshot link or describe it...', color: '#e8fbf3' },
+  { key: 'Images/Screenshot', label: 'Images/Screenshot', icon: <ImageIcon fontSize="small" />, placeholder: 'Paste image/screenshot link or describe it...', color: '#e8fbf3' },
   { key: 'Link', label: 'Link', icon: <LinkIcon fontSize="small" />, placeholder: 'Paste a news link here...', color: '#eaf8ff' },
 ];
 
 const checkTypes = [
   { title: 'Text Check', emoji: '📝', note: 'Paste the headline or article text. Watch for dramatic words and missing sources.' },
-  { title: 'Vdo', emoji: '🎬', note: 'Share a video link or title. Look out for edits, cuts, and out-of-context clips.' },
+  { title: 'Video', emoji: '🎬', note: 'Share a video link or title. Look out for edits, cuts, and out-of-context clips.' },
   { title: 'Audio', emoji: '🎧', note: 'Add an audio link or describe the clip. Listen for cuts and unverifiable claims.' },
   { title: 'Links', emoji: '🔗', note: 'Paste the article URL. Check the publisher, the date, and whether other outlets report it.' },
-  { title: 'Images / ss', emoji: '🖼️', note: 'Add an image or screenshot. Reverse-search it to see where it first appeared.' },
+  { title: 'Images / Screenshots', emoji: '🖼️', note: 'Add an image or screenshot. Reverse-search it to see where it first appeared.' },
 ];
 
 const floatingPopups = [
