@@ -250,83 +250,82 @@ function App() {
           elevation={0}
           sx={{
             p: { xs: 2.5, md: 4 },
-            borderRadius: 6,
-            border: '2px solid #f3e4ef',
-            background: 'linear-gradient(180deg, #ffffff 0%, #fff8fb 100%)',
+            borderRadius: 5,
+            border: '1px solid #f0e6f2',
+            bgcolor: '#ffffff',
             boxShadow: '0 16px 40px rgba(180, 150, 200, 0.12)',
-            maxWidth: 980,
-            mx: 'auto',
           }}
         >
-          <Typography variant="h5" fontWeight={800} sx={{ mb: 0.5, color: '#5f5a86' }}>
-            What do you want to check?
-          </Typography>
-          <Typography color="text.secondary" sx={{ mb: 2.5 }}>
-            Pick an input type and add your content to get started.
-          </Typography>
+          <Stack spacing={2.5}>
+            <Box>
+              <Typography variant="h5" fontWeight={800} sx={{ color: '#5f5a86', mb: 0.5 }}>
+                What do you want to check?
+              </Typography>
+              <Typography color="text.secondary">
+                Pick an input type and add your content to get started.
+              </Typography>
+            </Box>
 
-          <Stack direction="row" spacing={1} sx={{ mb: 3, flexWrap: 'wrap' }}>
-            {inputOptions.map((option) => (
+            <Box>
+              <Typography variant="subtitle2" fontWeight={700} sx={{ color: '#726a93', mb: 1 }}>
+                Input type
+              </Typography>
+              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+                {inputOptions.map((option) => (
+                  <Button
+                    key={option.key}
+                    onClick={() => setSelected(option.key)}
+                    startIcon={option.icon}
+                    variant={selected === option.key ? 'contained' : 'outlined'}
+                    sx={{
+                      borderRadius: 999,
+                      px: 2,
+                      borderColor: '#ecd9ea',
+                      bgcolor: selected === option.key ? 'primary.main' : option.color,
+                      color: selected === option.key ? '#fff' : '#6f6a8f',
+                      boxShadow: 'none',
+                      '&:hover': { bgcolor: selected === option.key ? 'primary.main' : option.color },
+                    }}
+                  >
+                    {option.label}
+                  </Button>
+                ))}
+              </Stack>
+            </Box>
+
+            <Box>
+              <Typography variant="subtitle2" fontWeight={700} sx={{ color: '#726a93', mb: 1 }}>
+                {activeOption?.label} content
+              </Typography>
+              <TextField
+                fullWidth
+                multiline
+                minRows={4}
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+                placeholder={activeOption?.placeholder}
+                sx={{ '& .MuiOutlinedInput-root': { bgcolor: '#fbfaff' } }}
+              />
+            </Box>
+
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ sm: 'center' }}>
               <Button
-                key={option.key}
-                onClick={() => setSelected(option.key)}
-                startIcon={option.icon}
-                variant={selected === option.key ? 'contained' : 'outlined'}
+                variant="contained"
+                size="large"
+                onClick={() => setOpenResult(true)}
                 sx={{
                   borderRadius: 999,
-                  px: 2,
-                  borderColor: '#ecd9ea',
-                  bgcolor: selected === option.key ? 'primary.main' : option.color,
-                  color: selected === option.key ? '#fff' : '#6f6a8f',
+                  px: 3,
                   boxShadow: 'none',
-                  '&:hover': { bgcolor: selected === option.key ? 'primary.main' : option.color },
+                  background: 'linear-gradient(90deg, #7b8fe6, #ff9ec2)',
                 }}
               >
-                {option.label}
+                Check the Truth
               </Button>
-            ))}
-          </Stack>
-
-          <Box
-            sx={{
-              p: 2,
-              borderRadius: 4,
-              bgcolor: '#f9f7ff',
-              border: '1px dashed #dccfee',
-              mb: 2,
-            }}
-          >
-            <Typography variant="body2" sx={{ mb: 1, fontWeight: 700, color: '#726a93' }}>
-              Selected: {activeOption?.label}
-            </Typography>
-            <TextField
-              fullWidth
-              multiline={selected === 'Text'}
-              minRows={selected === 'Text' ? 4 : 1}
-              value={value}
-              onChange={(e) => setValue(e.target.value)}
-              placeholder={activeOption?.placeholder}
-              sx={{ '& .MuiOutlinedInput-root': { bgcolor: '#fff' } }}
-            />
-          </Box>
-
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ sm: 'center' }}>
-            <Button
-              variant="contained"
-              size="large"
-              onClick={() => setOpenResult(true)}
-              sx={{
-                borderRadius: 999,
-                px: 3,
-                boxShadow: 'none',
-                background: 'linear-gradient(90deg, #7b8fe6, #ff9ec2)',
-              }}
-            >
-              Check the Truth
-            </Button>
-            <Button variant="outlined" size="large" onClick={() => setOpenTip(true)} sx={{ borderRadius: 999, borderColor: '#ecd9ea', color: '#6f6a8f' }}>
-              Get a quick tip
-            </Button>
+              <Button variant="outlined" size="large" onClick={() => setOpenTip(true)} sx={{ borderRadius: 999, borderColor: '#ecd9ea', color: '#6f6a8f' }}>
+                Get a quick tip
+              </Button>
+            </Stack>
           </Stack>
         </Paper>
 
