@@ -109,29 +109,34 @@ function App() {
               KnowIT
             </Typography>
 
-            <Stack direction="row" spacing={1} alignItems="center" sx={{ flexWrap: 'wrap' }}>
-              <Button color="inherit" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} sx={{ color: '#5f5a86' }}>
+            <Stack direction="row" spacing={0.5} alignItems="center" sx={{ flexWrap: 'wrap', justifyContent: { xs: 'flex-start', sm: 'flex-end' } }}>
+              <Button
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                sx={{ color: '#6f7fe0', fontWeight: 900, bgcolor: '#eef0ff', borderRadius: 999, px: 2 }}
+              >
                 Home
               </Button>
-              <Button color="inherit" onClick={() => document.getElementById('news')?.scrollIntoView({ behavior: 'smooth' })} sx={{ color: '#5f5a86' }}>
+              <Button
+                color="inherit"
+                onClick={() => document.getElementById('news')?.scrollIntoView({ behavior: 'smooth' })}
+                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 2 }}
+              >
                 News
               </Button>
-              <Button color="inherit" onClick={() => setOpenHistory(true)} sx={{ color: '#5f5a86' }}>
+              <Button
+                color="inherit"
+                onClick={() => setOpenHistory(true)}
+                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 2 }}
+              >
                 History
               </Button>
-              <Stack
-                direction="row"
-                spacing={1}
-                alignItems="center"
+              <Button
                 onClick={() => setOpenProfile(true)}
-                sx={{ ml: { sm: 1 }, pl: { sm: 1.5 }, borderLeft: { sm: '1px solid #ecdfea' }, cursor: 'pointer' }}
+                startIcon={<Avatar sx={{ width: 28, height: 28, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 12, fontWeight: 700 }}>A</Avatar>}
+                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 1.5, ml: 0.5 }}
               >
-                <Avatar sx={{ width: 32, height: 32, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 14, fontWeight: 700 }}>A</Avatar>
-                <Box>
-                  <Typography variant="body2" sx={{ fontWeight: 700, lineHeight: 1.1, color: '#5f5a86' }}>Alex</Typography>
-                  <Typography variant="caption" color="text.secondary">Sample profile</Typography>
-                </Box>
-              </Stack>
+                Profile
+              </Button>
             </Stack>
           </Stack>
         </Container>
