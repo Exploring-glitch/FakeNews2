@@ -65,6 +65,7 @@ function App() {
   }, []);
 
   const activeOption = inputOptions.find((o) => o.key === selected);
+  const demoScore = value.trim() ? Math.min(95, 45 + (value.trim().length % 50)) : 0;
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', position: 'relative', overflowX: 'hidden' }}>
@@ -319,6 +320,16 @@ function App() {
               <br />
               <strong>Your input:</strong> {value.trim() ? value : 'Nothing entered yet — but that’s okay!'}
             </Typography>
+            <Paper elevation={0} sx={{ p: 2, bgcolor: '#f6fffb', borderRadius: 3, border: '1px solid #d8efe4' }}>
+              <Typography fontWeight={800} sx={{ color: '#5f9a84' }}>Truth Vibe Meter: {demoScore}%</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                {demoScore === 0
+                  ? 'Pop something in and KnowIT will give a playful demo score.'
+                  : demoScore > 70
+                    ? 'Looks calm and friendly! Still verify with a trusted source.'
+                    : 'Hmm... feels a bit spicy. Better double-check this one!'}
+              </Typography>
+            </Paper>
             <Paper elevation={0} sx={{ p: 2, bgcolor: '#fff7fb', borderRadius: 3, border: '1px dashed #f0cddd' }}>
               <Typography fontWeight={700} sx={{ color: '#c06a8c' }}>Friendly reminder:</Typography>
               <Typography variant="body2" color="text.secondary">
