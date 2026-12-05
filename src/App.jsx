@@ -212,7 +212,19 @@ function App() {
               <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#ff7fa8', boxShadow: '0 0 0 4px #ffe3ec' }} />
               <Chip icon={<CampaignIcon />} label="Current News" sx={{ bgcolor: '#ffdeea', color: '#8a4f68', fontWeight: 700, width: 'fit-content' }} />
             </Stack>
-            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: { xs: 'center', md: 'flex-start' } }}>
+            <Box
+              sx={{
+                display: 'flex',
+                gap: 1,
+                flexWrap: { xs: 'nowrap', md: 'wrap' },
+                overflowX: { xs: 'auto', md: 'visible' },
+                width: '100%',
+                pb: { xs: 0.5, md: 0 },
+                justifyContent: 'flex-start',
+                scrollbarWidth: 'none',
+                '&::-webkit-scrollbar': { display: 'none' },
+              }}
+            >
               {newsItems.map((item) => (
                 <Chip
                   key={item}
@@ -477,7 +489,7 @@ function App() {
                         sx={{
                           width: { xs: '100%', lg: 'calc(50% - 32px)' },
                           p: { xs: 1.75, sm: 2 },
-                          borderRadius: 3,
+                          borderRadius: { xs: '12px', sm: 3 },
                           bgcolor: '#fff',
                           border: '1px solid #f0e6f2',
                           boxShadow: '0 6px 18px rgba(180, 150, 200, 0.08)',
@@ -511,7 +523,7 @@ function App() {
             width: '100%',
             mx: 'auto',
             p: { xs: 3, md: 4 },
-            borderRadius: 3,
+            borderRadius: { xs: '14px', sm: 3 },
             bgcolor: '#ffffff',
             border: '1px solid #ece7df',
             borderLeft: '4px solid #c9a96a',
@@ -562,7 +574,7 @@ function App() {
       </Box>
 
       {/* Result popup */}
-      <Dialog open={openResult} onClose={() => setOpenResult(false)} PaperProps={{ sx: { borderRadius: 5, p: 1, border: '2px solid #f3deea' } }}>
+      <Dialog open={openResult} onClose={() => setOpenResult(false)} PaperProps={{ sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #f3deea' } }}>
         <DialogTitle sx={{ fontWeight: 800, color: '#6f7fe0' }}>
           KnowIT says... 🕵️
         </DialogTitle>
@@ -602,7 +614,7 @@ function App() {
       </Dialog>
 
       {/* Profile popup */}
-      <Dialog open={openProfile} onClose={() => setOpenProfile(false)} PaperProps={{ sx: { borderRadius: 5, p: 1, border: '2px solid #ffd7e8' } }}>
+      <Dialog open={openProfile} onClose={() => setOpenProfile(false)} PaperProps={{ sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #ffd7e8' } }}>
         <DialogTitle sx={{ fontWeight: 800, color: '#c06a8c' }}>Sample Profile</DialogTitle>
         <DialogContent>
           <Stack direction="row" spacing={2} alignItems="center">
@@ -619,7 +631,7 @@ function App() {
       </Dialog>
 
       {/* History popup */}
-      <Dialog open={openHistory} onClose={() => setOpenHistory(false)} PaperProps={{ sx: { borderRadius: 5, p: 1, border: '2px solid #e7e1f5' } }}>
+      <Dialog open={openHistory} onClose={() => setOpenHistory(false)} PaperProps={{ sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #e7e1f5' } }}>
         <DialogTitle sx={{ fontWeight: 800, color: '#6f7fe0' }}>History</DialogTitle>
         <DialogContent>
           <Stack spacing={1.5}>
@@ -641,7 +653,7 @@ function App() {
       </Dialog>
 
       {/* Tip popup */}
-      <Dialog open={openTip} onClose={() => setOpenTip(false)} PaperProps={{ sx: { borderRadius: 5, p: 1, border: '2px solid #e6ecd8' } }}>
+      <Dialog open={openTip} onClose={() => setOpenTip(false)} PaperProps={{ sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #e6ecd8' } }}>
         <DialogTitle sx={{ fontWeight: 800, color: '#6b9b7a', display: 'flex', alignItems: 'center', gap: 1 }}>
           <TipsAndUpdatesIcon /> Quick Truth Tip
         </DialogTitle>
