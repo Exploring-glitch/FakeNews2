@@ -290,11 +290,12 @@ function App() {
             fools you.
           </Typography>
 
-          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 3, flexWrap: 'wrap', display: { xs: 'flex', md: 'none' } }}>
-            {floatingPopups.map((p) => (
-              <Chip key={p.text} label={p.text} sx={{ bgcolor: p.bg, fontWeight: 700, color: '#6a5f86' }} />
-            ))}
-          </Stack>
+          <Box sx={{ mt: 3, display: { xs: 'flex', md: 'none' }, justifyContent: 'center' }}>
+            <Chip
+              label="🔍 Pause. Check. Share smarter."
+              sx={{ bgcolor: '#eef5ff', color: '#5f7ea6', fontWeight: 700 }}
+            />
+          </Box>
         </Box>
 
         {/* Input section */}
