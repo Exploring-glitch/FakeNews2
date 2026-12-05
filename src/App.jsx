@@ -98,18 +98,31 @@ function App() {
         }}
       >
         <Container maxWidth="lg">
-          <Stack
-            direction={{ xs: 'column', sm: 'row' }}
-            spacing={1.5}
-            alignItems={{ sm: 'center' }}
-            justifyContent="space-between"
-            sx={{ py: 1.2 }}
+          <Box
+            sx={{
+              display: 'flex',
+              flexDirection: { xs: 'column', sm: 'row' },
+              alignItems: { xs: 'flex-start', sm: 'center' },
+              justifyContent: 'space-between',
+              width: '100%',
+              gap: 1,
+              py: 1.2,
+            }}
           >
             <Typography variant="h6" sx={{ fontWeight: 900, color: '#6f7fe0' }}>
               KnowIT
             </Typography>
 
-            <Stack direction="row" spacing={0.5} alignItems="center" sx={{ flexWrap: 'wrap', justifyContent: 'flex-end', ml: { sm: 'auto' } }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'flex-end',
+                gap: 0.5,
+                flexWrap: 'wrap',
+                ml: 'auto',
+              }}
+            >
               <Button
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 sx={{ color: '#6f7fe0', fontWeight: 900, bgcolor: '#eef0ff', borderRadius: 999, px: 2 }}
@@ -133,8 +146,8 @@ function App() {
               >
                 Profile
               </Button>
-            </Stack>
-          </Stack>
+            </Box>
+          </Box>
         </Container>
       </Box>
 
