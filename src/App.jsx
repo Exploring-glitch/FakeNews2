@@ -1,467 +1,344 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
-  AppBar,
+  Alert,
   Box,
   Button,
-  Card,
-  CardContent,
   Chip,
   Container,
-  Divider,
-  LinearProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   Paper,
   Stack,
   TextField,
-  Toolbar,
   Typography,
 } from '@mui/material';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
-import FactCheckIcon from '@mui/icons-material/FactCheck';
-import GppGoodIcon from '@mui/icons-material/GppGood';
-import NewspaperIcon from '@mui/icons-material/Newspaper';
-import SearchIcon from '@mui/icons-material/Search';
-import TravelExploreIcon from '@mui/icons-material/TravelExplore';
+import AudiotrackIcon from '@mui/icons-material/Audiotrack';
+import CampaignIcon from '@mui/icons-material/Campaign';
+import CloseIcon from '@mui/icons-material/Close';
+import ImageIcon from '@mui/icons-material/Image';
+import LinkIcon from '@mui/icons-material/Link';
+import MovieIcon from '@mui/icons-material/Movie';
+import TextFieldsIcon from '@mui/icons-material/TextFields';
+import TipsAndUpdatesIcon from '@mui/icons-material/TipsAndUpdates';
 
-const features = [
-  {
-    title: 'Smart Scan',
-    description: 'Spot sensational language and suspicious patterns in seconds.',
-    icon: <SearchIcon />,
-    color: '#dce9f8',
-  },
-  {
-    title: 'Source Signals',
-    description: 'Check credibility cues before a headline spreads too far.',
-    icon: <TravelExploreIcon />,
-    color: '#fde7eb',
-  },
-  {
-    title: 'Clear Verdicts',
-    description: 'Get an easy-to-read result with simple trust indicators.',
-    icon: <FactCheckIcon />,
-    color: '#e8f7ef',
-  },
+const newsItems = [
+  '🌍 Current: Community groups launch local fact-check drives',
+  '🗳️ Current: Election claims trend online — verify before sharing',
+  '📱 Current: Viral video sparks debate over edited clips',
+  '📰 Current: Readers choose trusted sources over flashy headlines',
 ];
 
-const steps = [
-  { label: 'Paste a headline or story', detail: 'Drop in the news text you want to verify.' },
-  { label: 'Run the check', detail: 'We look for tone, claims, and trust signals.' },
-  { label: 'Read the result', detail: 'See a friendly verdict and what to watch out for.' },
+const inputOptions = [
+  { key: 'Text', label: 'Text', icon: <TextFieldsIcon fontSize="small" />, placeholder: 'Paste a news text or headline here...' },
+  { key: 'Vdo', label: 'Vdo', icon: <MovieIcon fontSize="small" />, placeholder: 'Paste a video link or video title...' },
+  { key: 'Audio', label: 'Audio', icon: <AudiotrackIcon fontSize="small" />, placeholder: 'Paste an audio link or describe the audio clip...' },
+  { key: 'Images/ss', label: 'Images/ss', icon: <ImageIcon fontSize="small" />, placeholder: 'Paste image/screenshot link or describe it...' },
+  { key: 'Link', label: 'Link', icon: <LinkIcon fontSize="small" />, placeholder: 'Paste a news link here...' },
 ];
 
-const suspiciousWords = ['breaking', 'shocking', 'secret', 'banned', 'miracle', 'you won\'t believe', 'exposed', 'instantly'];
+const floatingPopups = [
+  { text: 'Wait... is this real? 🤔', bg: '#ffe7f1', top: { xs: 'auto', md: 40 }, left: { xs: 'auto', md: -10 }, rotate: '-6deg' },
+  { text: 'Check before you share! ✨', bg: '#e7ebff', top: { xs: 'auto', md: 120 }, right: { xs: 'auto', md: -20 }, rotate: '6deg' },
+  { text: 'Source? Source? Source? 🔍', bg: '#e8fbf3', bottom: { xs: 'auto', md: 30 }, left: { xs: 'auto', md: 10 }, rotate: '4deg' },
+];
 
 function App() {
-  const [text, setText] = useState('');
-  const [result, setResult] = useState(null);
+  const [progress, setProgress] = useState(0);
+  const [selected, setSelected] = useState('Text');
+  const [value, setValue] = useState('');
+  const [openResult, setOpenResult] = useState(false);
+  const [openTip, setOpenTip] = useState(false);
 
-  const charCount = text.trim().length;
+  useEffect(() => {
+    const onScroll = () => {
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = height > 0 ? (window.scrollY / height) * 100 : 0;
+      setProgress(scrolled);
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const helper = useMemo(() => {
-    if (!charCount) return 'Try a headline like “Breaking: Miracle cure doctors don’t want you to know!”';
-    if (charCount < 20) return 'Add a bit more text for a better demo result.';
-    return 'Ready to scan for common misinformation signals.';
-  }, [charCount]);
-
-  const handleCheck = () => {
-    const value = text.trim().toLowerCase();
-    if (!value) {
-      setResult({ label: 'Waiting for input', tone: 'info', score: 0, message: 'Paste a headline or article snippet to get a demo credibility check.' });
-      return;
-    }
-
-    const hits = suspiciousWords.filter((word) => value.includes(word));
-    const exclamationCount = (value.match(/!/g) || []).length;
-    const allCaps = /[A-Z]{5,}/.test(text);
-    let score = 82 - hits.length * 10 - exclamationCount * 5 - (allCaps ? 8 : 0);
-    score = Math.max(18, Math.min(96, score));
-
-    if (score >= 70) {
-      setResult({
-        label: 'Looks Mostly Credible',
-        tone: 'success',
-        score,
-        message: hits.length
-          ? `Mostly calm language, but we spotted a few sensational cues (${hits.slice(0, 2).join(', ')}).`
-          : 'The text looks fairly balanced based on this simple demo check.',
-      });
-    } else if (score >= 45) {
-      setResult({
-        label: 'Needs a Closer Look',
-        tone: 'warning',
-        score,
-        message: `Some attention-grabbing signals were found${hits.length ? `: ${hits.slice(0, 3).join(', ')}` : ''}. Verify with trusted sources.`,
-      });
-    } else {
-      setResult({
-        label: 'High Fake-News Risk',
-        tone: 'error',
-        score,
-        message: `Strong sensational patterns detected${hits.length ? ` (${hits.slice(0, 3).join(', ')})` : ''}. Double-check before sharing.`,
-      });
-    }
-  };
-
-  const scoreColor = result?.tone === 'success' ? '#7ec8a0' : result?.tone === 'warning' ? '#f2c98a' : result?.tone === 'error' ? '#f29a9a' : '#cfd8e3';
+  const activeOption = inputOptions.find((o) => o.key === selected);
 
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
-      <AppBar
-        position="sticky"
-        elevation={0}
-        sx={{
-          bgcolor: 'rgba(251, 248, 255, 0.85)',
-          backdropFilter: 'blur(10px)',
-          borderBottom: '1px solid',
-          borderColor: '#efeaf7',
-        }}
-      >
-        <Toolbar sx={{ justifyContent: 'space-between' }}>
-          <Stack direction="row" spacing={1} alignItems="center">
-            <Box
-              sx={{
-                width: 36,
-                height: 36,
-                borderRadius: '12px',
-                display: 'grid',
-                placeItems: 'center',
-                bgcolor: '#f6d9e3',
-                color: '#8a5b6a',
-              }}
-            >
-              <GppGoodIcon fontSize="small" />
-            </Box>
-            <Typography variant="h6" color="text.primary">
-              TruthBloom
-            </Typography>
-          </Stack>
-          <Chip
-            icon={<AutoAwesomeIcon />}
-            label="Fake news detector"
-            sx={{ bgcolor: '#eef4ff', color: '#5f77a6', fontWeight: 600 }}
-          />
-        </Toolbar>
-      </AppBar>
+    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', position: 'relative', overflowX: 'hidden' }}>
+      {/* Scroll follow line */}
+      <Box sx={{ position: 'fixed', top: 0, left: 0, width: '100%', height: 8, bgcolor: '#f3e9f7', zIndex: 2000 }}>
+        <Box
+          sx={{
+            height: '100%',
+            width: `${progress}%`,
+            background: 'linear-gradient(90deg, #ff9ec2, #ffd28f, #8fd3ff, #7fd6b5)',
+            borderRadius: '0 999px 999px 0',
+            transition: 'width 0.1s ease-out',
+          }}
+        />
+      </Box>
 
-      <Box
-        sx={{
-          background: 'linear-gradient(180deg, #f8f1fb 0%, #f6f9ff 45%, #fbf8ff 100%)',
-          pt: { xs: 6, md: 10 },
-          pb: { xs: 6, md: 8 },
-        }}
-      >
+      {/* Current news top strip */}
+      <Box sx={{ mt: '8px', bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2 }}>
         <Container maxWidth="lg">
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={5} alignItems="center">
-            <Box sx={{ flex: 1 }}>
-              <Chip
-                label="✨ Spot the spin. Trust the facts."
-                sx={{ mb: 2, bgcolor: '#fff0f4', color: '#b06b7c', fontWeight: 600 }}
-              />
-              <Typography variant="h2" component="h1" color="text.primary" sx={{ fontSize: { xs: '2.2rem', md: '3.6rem' }, mb: 2 }}>
-                Don&apos;t let fake news{' '}
-                <Box component="span" sx={{ color: '#8aa6d6' }}>
-                  bloom.
-                </Box>
-              </Typography>
-              <Typography variant="h6" color="text.secondary" sx={{ fontWeight: 400, maxWidth: 620, lineHeight: 1.7, mb: 3 }}>
-                TruthBloom helps you pause, check, and share smarter. Paste a headline or story and get a quick,
-                friendly credibility check in a calm pastel space.
-              </Typography>
-              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-                <Button
-                  variant="contained"
-                  size="large"
-                  startIcon={<SearchIcon />}
-                  onClick={() => document.getElementById('checker')?.scrollIntoView({ behavior: 'smooth' })}
-                  sx={{ px: 3, py: 1.2, boxShadow: 'none' }}
-                >
-                  Check a headline
-                </Button>
-                <Button
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} alignItems={{ md: 'center' }}>
+            <Chip icon={<CampaignIcon />} label="Current News" sx={{ bgcolor: '#ffdeea', color: '#8a4f68', fontWeight: 700, width: 'fit-content' }} />
+            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+              {newsItems.map((item) => (
+                <Chip
+                  key={item}
+                  label={item}
                   variant="outlined"
-                  size="large"
-                  sx={{ px: 3, py: 1.2, borderColor: '#d7cfee', color: '#6f6c8f', bgcolor: '#ffffff80' }}
-                  onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  See how it works
-                </Button>
-              </Stack>
-              <Stack direction="row" spacing={2} sx={{ mt: 4, flexWrap: 'wrap' }}>
-                {['Fast demo check', 'Pastel-calm UI', 'Built with React + MUI'].map((item) => (
-                  <Typography key={item} variant="body2" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                    <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#f2a7b3' }} />
-                    {item}
-                  </Typography>
-                ))}
-              </Stack>
+                  sx={{ bgcolor: '#ffffffcc', borderColor: '#f2d7e4', color: 'text.secondary' }}
+                />
+              ))}
             </Box>
-
-            <Paper
-              elevation={0}
-              sx={{
-                flex: 1,
-                width: '100%',
-                p: { xs: 3, md: 4 },
-                borderRadius: 6,
-                border: '1px solid #efe6f5',
-                background: 'linear-gradient(180deg, #ffffff 0%, #fff9fc 100%)',
-                boxShadow: '0 20px 60px rgba(171, 153, 196, 0.18)',
-              }}
-            >
-              <Stack spacing={2}>
-                <Stack direction="row" spacing={1} alignItems="center">
-                  <NewspaperIcon sx={{ color: '#9aaed3' }} />
-                  <Typography variant="subtitle1" fontWeight={700}>
-                    Before you share, pause &amp; verify
-                  </Typography>
-                </Stack>
-                <Typography variant="body2" color="text.secondary">
-                  Misinformation often sounds urgent, emotional, or “too wild to be true.” A quick check can stop the spread.
-                </Typography>
-                <Stack spacing={1.2}>
-                  {[
-                    { text: 'Sensational wording', value: 78, color: '#f2a7b3' },
-                    { text: 'Emotional tone', value: 64, color: '#f2c98a' },
-                    { text: 'Trust signals', value: 86, color: '#a9d8bf' },
-                  ].map((row) => (
-                    <Box key={row.text}>
-                      <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.5 }}>
-                        <Typography variant="caption" color="text.secondary">{row.text}</Typography>
-                        <Typography variant="caption" color="text.secondary">{row.value}%</Typography>
-                      </Stack>
-                      <LinearProgress
-                        variant="determinate"
-                        value={row.value}
-                        sx={{
-                          height: 8,
-                          borderRadius: 999,
-                          bgcolor: '#f3eef8',
-                          '& .MuiLinearProgress-bar': { bgcolor: row.color, borderRadius: 999 },
-                        }}
-                      />
-                    </Box>
-                  ))}
-                </Stack>
-                <Box sx={{ p: 2, borderRadius: 3, bgcolor: '#f3f8ff', border: '1px dashed #d7e5f7' }}>
-                  <Typography variant="body2" color="text.secondary">
-                    <strong style={{ color: '#5f77a6' }}>Tip:</strong> Real news can be surprising — but reliable stories usually show sources, context, and calm language.
-                  </Typography>
-                </Box>
-              </Stack>
-            </Paper>
           </Stack>
         </Container>
       </Box>
 
-      <Container id="checker" maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
-        <Stack spacing={2} sx={{ mb: 4, textAlign: 'center' }}>
-          <Typography variant="overline" color="primary" sx={{ fontWeight: 700, letterSpacing: 1.5 }}>
-            Try the demo checker
-          </Typography>
-          <Typography variant="h3" sx={{ fontSize: { xs: '1.9rem', md: '2.8rem' } }}>
-            Is this headline trustworthy?
-          </Typography>
-          <Typography color="text.secondary" sx={{ maxWidth: 700, mx: 'auto' }}>
-            Paste a news headline or a short snippet below. This demo uses simple language cues to show how a detector might flag suspicious content.
-          </Typography>
-        </Stack>
-
-        <Paper elevation={0} sx={{ p: { xs: 2.5, md: 4 }, borderRadius: 5, border: '1px solid #ece7f5', bgcolor: '#ffffff' }}>
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={3}>
-            <Box sx={{ flex: 1.2 }}>
-              <TextField
-                fullWidth
-                multiline
-                minRows={6}
-                label="Paste headline or news text"
-                placeholder="e.g. Breaking: Shocking secret cure exposed!!!"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                helperText={helper}
-              />
-              <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
-                <Button variant="contained" size="large" onClick={handleCheck} startIcon={<FactCheckIcon />} sx={{ boxShadow: 'none' }}>
-                  Check credibility
-                </Button>
-                <Button
-                  variant="text"
-                  size="large"
-                  onClick={() => { setText(''); setResult(null); }}
-                  sx={{ color: 'text.secondary' }}
-                >
-                  Clear
-                </Button>
-              </Stack>
-            </Box>
-
-            <Box sx={{ flex: 0.8 }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 5, md: 7 } }}>
+        {/* Hero */}
+        <Box sx={{ position: 'relative', textAlign: 'center', mb: 5 }}>
+          {/* Decorative popup elements around hero */}
+          <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+            {floatingPopups.map((p) => (
               <Paper
+                key={p.text}
                 elevation={0}
                 sx={{
-                  height: '100%',
-                  p: 3,
-                  borderRadius: 4,
-                  bgcolor: '#fbfaff',
-                  border: '1px solid #efeaf7',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'center',
+                  position: 'absolute',
+                  top: p.top,
+                  left: p.left,
+                  right: p.right,
+                  bottom: p.bottom,
+                  bgcolor: p.bg,
+                  px: 2,
+                  py: 1,
+                  borderRadius: 3,
+                  border: '2px solid #ffffff',
+                  boxShadow: '0 10px 25px rgba(120, 100, 150, 0.12)',
+                  transform: `rotate(${p.rotate})`,
+                  fontWeight: 700,
+                  color: '#6a5f86',
                 }}
               >
-                <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-                  Demo result
-                </Typography>
-                {result ? (
-                  <Stack spacing={2}>
-                    <Chip
-                      label={result.label}
-                      sx={{
-                        alignSelf: 'flex-start',
-                        bgcolor: result.tone === 'success' ? '#e8f7ef' : result.tone === 'warning' ? '#fff6e3' : result.tone === 'error' ? '#fdebec' : '#eef4ff',
-                        color: '#4f4a66',
-                        fontWeight: 700,
-                      }}
-                    />
-                    <Box>
-                      <Stack direction="row" justifyContent="space-between" sx={{ mb: 0.5 }}>
-                        <Typography variant="body2" color="text.secondary">Credibility score</Typography>
-                        <Typography variant="body2" fontWeight={700}>{result.score}%</Typography>
-                      </Stack>
-                      <LinearProgress
-                        variant="determinate"
-                        value={result.score}
-                        sx={{
-                          height: 10,
-                          borderRadius: 999,
-                          bgcolor: '#efeaf5',
-                          '& .MuiLinearProgress-bar': { bgcolor: scoreColor, borderRadius: 999 },
-                        }}
-                      />
-                    </Box>
-                    <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                      {result.message}
-                    </Typography>
-                  </Stack>
-                ) : (
-                  <Stack spacing={1.5}>
-                    <Typography variant="h6">Your result will appear here</Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      We’ll show a simple credibility score and a friendly explanation based on the text you enter.
-                    </Typography>
-                  </Stack>
-                )}
+                {p.text}
               </Paper>
-            </Box>
+            ))}
+          </Box>
+
+          <Chip
+            icon={<AutoAwesomeIcon />}
+            label="Playful. Colourful. Truth-friendly."
+            sx={{ mb: 2, bgcolor: '#eaf8ff', color: '#5f7ea6', fontWeight: 700 }}
+          />
+          <Typography
+            variant="h2"
+            component="h1"
+            sx={{
+              fontSize: { xs: '3rem', md: '5rem' },
+              lineHeight: 1,
+              color: '#6f7fe0',
+              textShadow: '3px 3px 0 #ffe1ec',
+            }}
+          >
+            KnowIT
+          </Typography>
+          <Typography
+            variant="h4"
+            sx={{
+              mt: 1.5,
+              fontSize: { xs: '1.4rem', md: '2rem' },
+              color: '#ff8fb6',
+              fontWeight: 800,
+            }}
+          >
+            Know Its Truth.
+          </Typography>
+          <Typography color="text.secondary" sx={{ mt: 2, maxWidth: 700, mx: 'auto', fontSize: '1.05rem', lineHeight: 1.8 }}>
+            Got a suspicious story? Drop it here! KnowIT helps you pause, peek, and play detective before fake news
+            fools you.
+          </Typography>
+
+          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 3, flexWrap: 'wrap' }}>
+            {['🫧 Static demo', '🌈 Pastel vibes', '🕵️ Spot the fakes'].map((tag) => (
+              <Chip key={tag} label={tag} sx={{ bgcolor: '#fff', border: '1px solid #f0e3f2' }} />
+            ))}
+          </Stack>
+        </Box>
+
+        {/* Input section */}
+        <Paper
+          elevation={0}
+          sx={{
+            p: { xs: 2.5, md: 4 },
+            borderRadius: 6,
+            border: '2px solid #f3e4ef',
+            background: 'linear-gradient(180deg, #ffffff 0%, #fff8fb 100%)',
+            boxShadow: '0 16px 40px rgba(180, 150, 200, 0.12)',
+            maxWidth: 980,
+            mx: 'auto',
+          }}
+        >
+          <Typography variant="h5" fontWeight={800} sx={{ mb: 0.5, color: '#5f5a86' }}>
+            What do you want to check?
+          </Typography>
+          <Typography color="text.secondary" sx={{ mb: 2.5 }}>
+            Pick an input type and test the vibe. (Static demo for now)
+          </Typography>
+
+          <Stack direction="row" spacing={1} sx={{ mb: 3, flexWrap: 'wrap' }}>
+            {inputOptions.map((option) => (
+              <Button
+                key={option.key}
+                onClick={() => setSelected(option.key)}
+                startIcon={option.icon}
+                variant={selected === option.key ? 'contained' : 'outlined'}
+                sx={{
+                  borderRadius: 999,
+                  px: 2,
+                  borderColor: '#ecd9ea',
+                  bgcolor: selected === option.key ? 'primary.main' : '#fff',
+                  color: selected === option.key ? '#fff' : '#6f6a8f',
+                  boxShadow: 'none',
+                }}
+              >
+                {option.label}
+              </Button>
+            ))}
+          </Stack>
+
+          <Box
+            sx={{
+              p: 2,
+              borderRadius: 4,
+              bgcolor: '#f9f7ff',
+              border: '1px dashed #dccfee',
+              mb: 2,
+            }}
+          >
+            <Typography variant="body2" sx={{ mb: 1, fontWeight: 700, color: '#726a93' }}>
+              Selected: {activeOption?.label}
+            </Typography>
+            <TextField
+              fullWidth
+              multiline={selected === 'Text'}
+              minRows={selected === 'Text' ? 4 : 1}
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              placeholder={activeOption?.placeholder}
+              sx={{ '& .MuiOutlinedInput-root': { bgcolor: '#fff' } }}
+            />
+          </Box>
+
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ sm: 'center' }}>
+            <Button
+              variant="contained"
+              size="large"
+              onClick={() => setOpenResult(true)}
+              sx={{
+                borderRadius: 999,
+                px: 3,
+                boxShadow: 'none',
+                background: 'linear-gradient(90deg, #7b8fe6, #ff9ec2)',
+              }}
+            >
+              Check the Truth
+            </Button>
+            <Button variant="outlined" size="large" onClick={() => setOpenTip(true)} sx={{ borderRadius: 999, borderColor: '#ecd9ea', color: '#6f6a8f' }}>
+              Get a quick tip
+            </Button>
+            <Typography variant="body2" color="text.secondary">
+              No real AI here yet — just a cute static demo.
+            </Typography>
           </Stack>
         </Paper>
-        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1.5 }}>
-          * Demo only. For real-world decisions, verify with trusted sources.
-        </Typography>
-      </Container>
 
-      <Box sx={{ py: { xs: 6, md: 8 }, bgcolor: '#f7f5ff' }}>
-        <Container maxWidth="lg">
-          <Typography variant="h3" sx={{ fontSize: { xs: '1.8rem', md: '2.6rem' }, mb: 1, textAlign: 'center' }}>
-            Why people love TruthBloom
-          </Typography>
-          <Typography color="text.secondary" sx={{ mb: 4, textAlign: 'center' }}>
-            Catchy, calm, and built to make fact-checking feel easy.
-          </Typography>
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2.5}>
-            {features.map((feature) => (
-              <Card
-                key={feature.title}
-                elevation={0}
-                sx={{ flex: 1, border: '1px solid #ece7f5', borderRadius: 4, bgcolor: '#ffffff' }}
-              >
-                <CardContent sx={{ p: 3 }}>
-                  <Box
-                    sx={{
-                      width: 48,
-                      height: 48,
-                      borderRadius: 3,
-                      display: 'grid',
-                      placeItems: 'center',
-                      bgcolor: feature.color,
-                      color: '#5f6f86',
-                      mb: 2,
-                    }}
-                  >
-                    {feature.icon}
-                  </Box>
-                  <Typography variant="h6" gutterBottom>
-                    {feature.title}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                    {feature.description}
-                  </Typography>
-                </CardContent>
-              </Card>
-            ))}
-          </Stack>
-        </Container>
-      </Box>
-
-      <Container id="how-it-works" maxWidth="lg" sx={{ py: { xs: 6, md: 8 } }}>
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={4}>
-          <Box sx={{ flex: 0.9 }}>
-            <Typography variant="overline" color="primary" sx={{ fontWeight: 700, letterSpacing: 1.5 }}>
-              How it works
-            </Typography>
-            <Typography variant="h3" sx={{ fontSize: { xs: '1.8rem', md: '2.6rem' }, mt: 1, mb: 2 }}>
-              Three simple steps to clearer news
-            </Typography>
-            <Typography color="text.secondary" sx={{ lineHeight: 1.8, mb: 3 }}>
-              Fake news spreads fast when it triggers big emotions. TruthBloom gives you a small moment to pause and
-              look for the signs before you hit share.
-            </Typography>
-            <Button variant="contained" startIcon={<AutoAwesomeIcon />} sx={{ boxShadow: 'none' }} onClick={() => document.getElementById('checker')?.scrollIntoView({ behavior: 'smooth' })}>
-              Try the demo
-            </Button>
-          </Box>
-          <Stack spacing={2} sx={{ flex: 1.1 }}>
-            {steps.map((step, index) => (
-              <Paper key={step.label} elevation={0} sx={{ p: 2.5, borderRadius: 4, border: '1px solid #ece7f5', bgcolor: '#fff' }}>
-                <Stack direction="row" spacing={2} alignItems="flex-start">
-                  <Box
-                    sx={{
-                      minWidth: 34,
-                      height: 34,
-                      borderRadius: '10px',
-                      display: 'grid',
-                      placeItems: 'center',
-                      bgcolor: index === 0 ? '#fde7eb' : index === 1 ? '#dce9f8' : '#e8f7ef',
-                      color: '#5f6f86',
-                      fontWeight: 700,
-                    }}
-                  >
-                    {index + 1}
-                  </Box>
-                  <Box>
-                    <Typography variant="subtitle1" fontWeight={700}>{step.label}</Typography>
-                    <Typography variant="body2" color="text.secondary">{step.detail}</Typography>
-                  </Box>
-                </Stack>
-              </Paper>
-            ))}
-          </Stack>
+        {/* Playful info bubbles */}
+        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mt: 4 }}>
+          {[
+            { title: 'Text Check', text: 'Spot dramatic words and suspicious claims.', bg: '#fff0f5', emoji: '📝' },
+            { title: 'Vdo / Audio', text: 'Be careful with clips that may be edited or out of context.', bg: '#eef5ff', emoji: '🎬' },
+            { title: 'Images / Link', text: 'Screenshots and links can be faked. Verify the source.', bg: '#effbf5', emoji: '🖼️' },
+          ].map((card) => (
+            <Paper key={card.title} elevation={0} sx={{ flex: 1, p: 2.5, borderRadius: 4, bgcolor: card.bg, border: '1px solid #f0e6f2' }}>
+              <Typography variant="h6" sx={{ mb: 0.5 }}>{card.emoji} {card.title}</Typography>
+              <Typography variant="body2" color="text.secondary">{card.text}</Typography>
+            </Paper>
+          ))}
         </Stack>
+
+        {/* Extra section for scroll */}
+        <Box sx={{ mt: 5, p: { xs: 2.5, md: 4 }, borderRadius: 5, bgcolor: '#fff7ea', border: '2px dashed #f2dfbc' }}>
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} alignItems={{ md: 'center' }} justifyContent="space-between">
+            <Box>
+              <Typography variant="h5" fontWeight={800} sx={{ color: '#7a6548' }}>
+                The golden rule 🌟
+              </Typography>
+              <Typography color="text.secondary" sx={{ mt: 1, lineHeight: 1.8 }}>
+                If a news feels too shocking, too perfect, or too angry-making... pause. Check the source. Know its truth.
+              </Typography>
+            </Box>
+            <Button variant="contained" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} sx={{ bgcolor: '#ffd89f', color: '#6a563d', boxShadow: 'none', '&:hover': { bgcolor: '#ffcc84' } }}>
+              Back to top
+            </Button>
+          </Stack>
+        </Box>
       </Container>
 
-      <Divider sx={{ borderColor: '#eee8f6' }} />
-      <Box component="footer" sx={{ py: 4, bgcolor: '#fbf8ff' }}>
-        <Container maxWidth="lg">
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="space-between" alignItems={{ sm: 'center' }}>
-            <Stack direction="row" spacing={1} alignItems="center">
-              <GppGoodIcon sx={{ color: '#8aa6d6' }} />
-              <Typography fontWeight={700} color="text.primary">TruthBloom</Typography>
-            </Stack>
-            <Typography variant="body2" color="text.secondary">
-              Built with React &amp; Material UI · Stay curious, share carefully.
-            </Typography>
-          </Stack>
-        </Container>
+      <Box component="footer" sx={{ py: 3, textAlign: 'center', color: 'text.secondary' }}>
+        <Typography variant="body2">KnowIT © 2026 · Know Its Truth. · Stay smart, stay kind.</Typography>
       </Box>
+
+      {/* Result popup */}
+      <Dialog open={openResult} onClose={() => setOpenResult(false)} PaperProps={{ sx: { borderRadius: 5, p: 1, border: '2px solid #f3deea' } }}>
+        <DialogTitle sx={{ fontWeight: 800, color: '#6f7fe0' }}>
+          KnowIT says... 🕵️
+        </DialogTitle>
+        <DialogContent>
+          <Stack spacing={2}>
+            <Alert severity="info" sx={{ borderRadius: 3, bgcolor: '#eef5ff' }}>
+              This is a static demo result. No real fact-checking happened (yet!).
+            </Alert>
+            <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>
+              <strong>Input type:</strong> {selected}
+              <br />
+              <strong>Your input:</strong> {value.trim() ? value : 'Nothing entered yet — but that’s okay!'}
+            </Typography>
+            <Paper elevation={0} sx={{ p: 2, bgcolor: '#fff7fb', borderRadius: 3, border: '1px dashed #f0cddd' }}>
+              <Typography fontWeight={700} sx={{ color: '#c06a8c' }}>Friendly reminder:</Typography>
+              <Typography variant="body2" color="text.secondary">
+                Always double-check with trusted sources before believing or sharing news.
+              </Typography>
+            </Paper>
+          </Stack>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button onClick={() => setOpenResult(false)} variant="contained" sx={{ borderRadius: 999, boxShadow: 'none' }}>
+            Got it!
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Tip popup */}
+      <Dialog open={openTip} onClose={() => setOpenTip(false)} PaperProps={{ sx: { borderRadius: 5, p: 1, border: '2px solid #e6ecd8' } }}>
+        <DialogTitle sx={{ fontWeight: 800, color: '#6b9b7a', display: 'flex', alignItems: 'center', gap: 1 }}>
+          <TipsAndUpdatesIcon /> Quick Truth Tip
+        </DialogTitle>
+        <DialogContent>
+          <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>
+            Look for the <strong>who, where, and when</strong>. If a post has no clear source, date, or evidence, it’s a red flag 🚩.
+          </Typography>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button onClick={() => setOpenTip(false)} startIcon={<CloseIcon />} sx={{ color: 'text.secondary' }}>
+            Close
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 }
