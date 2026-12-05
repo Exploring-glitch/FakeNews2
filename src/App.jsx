@@ -10,6 +10,9 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  IconButton,
+  Menu,
+  MenuItem,
   Paper,
   Stack,
   TextField,
@@ -22,6 +25,7 @@ import CampaignIcon from '@mui/icons-material/Campaign';
 import CloseIcon from '@mui/icons-material/Close';
 import ImageIcon from '@mui/icons-material/Image';
 import LinkIcon from '@mui/icons-material/Link';
+import MenuIcon from '@mui/icons-material/Menu';
 import MovieIcon from '@mui/icons-material/Movie';
 import TextFieldsIcon from '@mui/icons-material/TextFields';
 import TipsAndUpdatesIcon from '@mui/icons-material/TipsAndUpdates';
@@ -64,6 +68,7 @@ function App() {
   const [openTip, setOpenTip] = useState(false);
   const [openHistory, setOpenHistory] = useState(false);
   const [openProfile, setOpenProfile] = useState(false);
+  const [navAnchor, setNavAnchor] = useState(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -103,7 +108,6 @@ function App() {
           <Box
             sx={{
               display: 'flex',
-              flexDirection: { xs: 'column', sm: 'row' },
               alignItems: 'center',
               justifyContent: 'space-between',
               width: '100%',
@@ -115,15 +119,15 @@ function App() {
               KnowIT
             </Typography>
 
+            {/* Desktop navigation */}
             <Box
               sx={{
-                display: 'flex',
+                display: { xs: 'none', sm: 'flex' },
                 alignItems: 'center',
-                justifyContent: { xs: 'center', sm: 'flex-end' },
+                justifyContent: 'flex-end',
                 gap: 0.5,
                 flexWrap: 'wrap',
-                ml: { xs: 0, sm: 'auto' },
-                width: { xs: '100%', sm: 'auto' },
+                ml: 'auto',
               }}
             >
               <Button
@@ -150,9 +154,55 @@ function App() {
                 Profile
               </Button>
             </Box>
+
+            {/* Mobile navigation */}
+            <Box sx={{ display: { xs: 'flex', sm: 'none' }, alignItems: 'center', gap: 0.5, ml: 'auto' }}>
+              <IconButton
+                onClick={(event) => setNavAnchor(event.currentTarget)}
+                aria-label="Open navigation menu"
+                sx={{ color: '#5f5a86' }}
+              >
+                <MenuIcon />
+              </IconButton>
+              <Avatar
+                onClick={() => setOpenProfile(true)}
+                sx={{ width: 32, height: 32, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
+              >
+                A
+              </Avatar>
+            </Box>
           </Box>
         </Container>
       </Box>
+
+      {/* Mobile navigation menu */}
+      <Menu
+        anchorEl={navAnchor}
+        open={Boolean(navAnchor)}
+        onClose={() => setNavAnchor(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+        slotProps={{ paper: { sx: { mt: 1, borderRadius: 3, minWidth: 180 } } }}
+      >
+        <MenuItem
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setNavAnchor(null);
+          }}
+        >
+          Home
+        </MenuItem>
+        <MenuItem onClick={() => setNavAnchor(null)}>News</MenuItem>
+        <MenuItem onClick={() => setNavAnchor(null)}>History</MenuItem>
+        <MenuItem
+          onClick={() => {
+            setOpenProfile(true);
+            setNavAnchor(null);
+          }}
+        >
+          Profile
+        </MenuItem>
+      </Menu>
 
       {/* Current news top strip */}
       <Box sx={{ bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2 }}>
