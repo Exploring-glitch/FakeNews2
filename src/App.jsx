@@ -54,6 +54,7 @@ function App() {
   const [openResult, setOpenResult] = useState(false);
   const [openTip, setOpenTip] = useState(false);
   const [openHistory, setOpenHistory] = useState(false);
+  const [openProfile, setOpenProfile] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -118,7 +119,13 @@ function App() {
               <Button color="inherit" onClick={() => setOpenHistory(true)} sx={{ color: '#5f5a86' }}>
                 History
               </Button>
-              <Stack direction="row" spacing={1} alignItems="center" sx={{ ml: { sm: 1 }, pl: { sm: 1.5 }, borderLeft: { sm: '1px solid #ecdfea' } }}>
+              <Stack
+                direction="row"
+                spacing={1}
+                alignItems="center"
+                onClick={() => setOpenProfile(true)}
+                sx={{ ml: { sm: 1 }, pl: { sm: 1.5 }, borderLeft: { sm: '1px solid #ecdfea' }, cursor: 'pointer' }}
+              >
                 <Avatar sx={{ width: 32, height: 32, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 14, fontWeight: 700 }}>A</Avatar>
                 <Box>
                   <Typography variant="body2" sx={{ fontWeight: 700, lineHeight: 1.1, color: '#5f5a86' }}>Alex</Typography>
@@ -407,6 +414,23 @@ function App() {
           <Button onClick={() => setOpenResult(false)} variant="contained" sx={{ borderRadius: 999, boxShadow: 'none' }}>
             Got it!
           </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Profile popup */}
+      <Dialog open={openProfile} onClose={() => setOpenProfile(false)} PaperProps={{ sx: { borderRadius: 5, p: 1, border: '2px solid #ffd7e8' } }}>
+        <DialogTitle sx={{ fontWeight: 800, color: '#c06a8c' }}>Sample Profile</DialogTitle>
+        <DialogContent>
+          <Stack direction="row" spacing={2} alignItems="center">
+            <Avatar sx={{ width: 56, height: 56, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 22, fontWeight: 700 }}>A</Avatar>
+            <Box>
+              <Typography fontWeight={800} sx={{ color: '#5f5a86' }}>Alex</Typography>
+              <Typography variant="body2" color="text.secondary">Curious news reader · KnowIT demo user</Typography>
+            </Box>
+          </Stack>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button onClick={() => setOpenProfile(false)} sx={{ color: 'text.secondary' }}>Close</Button>
         </DialogActions>
       </Dialog>
 
