@@ -303,7 +303,7 @@ function App() {
           elevation={0}
           sx={{
             p: { xs: 2, sm: 2.5, md: 4 },
-            borderRadius: 5,
+            borderRadius: { xs: '14px', sm: '28px' },
             border: '1px solid #f0e6f2',
             bgcolor: '#ffffff',
             boxShadow: '0 16px 40px rgba(180, 150, 200, 0.12)',
@@ -340,7 +340,7 @@ function App() {
                     startIcon={option.icon}
                     variant={selected === option.key ? 'contained' : 'outlined'}
                     sx={{
-                      borderRadius: 999,
+                      borderRadius: { xs: '10px', sm: 999 },
                       px: 2,
                       maxWidth: '100%',
                       borderColor: '#ecd9ea',
@@ -369,7 +369,10 @@ function App() {
                 placeholder={activeOption?.placeholder}
                 sx={{
                   minWidth: 0,
-                  '& .MuiOutlinedInput-root': { bgcolor: '#fbfaff' },
+                  '& .MuiOutlinedInput-root': {
+                    bgcolor: '#fbfaff',
+                    borderRadius: { xs: '10px', sm: '18px' },
+                  },
                   '& .MuiInputBase-input': { minWidth: 0 },
                 }}
               />
@@ -381,7 +384,7 @@ function App() {
                 size="large"
                 onClick={() => setOpenResult(true)}
                 sx={{
-                  borderRadius: 999,
+                  borderRadius: { xs: '10px', sm: 999 },
                   px: 3,
                   width: { xs: '100%', sm: 'auto' },
                   boxShadow: 'none',
@@ -394,7 +397,7 @@ function App() {
                 variant="outlined"
                 size="large"
                 onClick={() => setOpenTip(true)}
-                sx={{ borderRadius: 999, borderColor: '#ecd9ea', color: '#6f6a8f', width: { xs: '100%', sm: 'auto' } }}
+                sx={{ borderRadius: { xs: '10px', sm: 999 }, borderColor: '#ecd9ea', color: '#6f6a8f', width: { xs: '100%', sm: 'auto' } }}
               >
                 Get a quick tip
               </Button>
