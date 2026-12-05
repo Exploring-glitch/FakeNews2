@@ -19,10 +19,10 @@ import {
   Typography,
 } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import AudiotrackIcon from '@mui/icons-material/Audiotrack';
 import CampaignIcon from '@mui/icons-material/Campaign';
 import CloseIcon from '@mui/icons-material/Close';
+import FactCheckIcon from '@mui/icons-material/FactCheck';
 import ImageIcon from '@mui/icons-material/Image';
 import LinkIcon from '@mui/icons-material/Link';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -258,8 +258,8 @@ function App() {
           </Box>
 
           <Chip
-            icon={<AutoAwesomeIcon />}
-            label="Playful. Colourful. Truth-friendly."
+            icon={<FactCheckIcon />}
+            label="Fake news detection, made simple"
             sx={{ mb: 2, bgcolor: '#eaf8ff', color: '#5f7ea6', fontWeight: 700 }}
           />
           <Typography
