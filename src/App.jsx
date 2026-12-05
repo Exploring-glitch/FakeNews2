@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Alert,
   Avatar,
@@ -40,6 +40,14 @@ const inputOptions = [
   { key: 'Link', label: 'Link', icon: <LinkIcon fontSize="small" />, placeholder: 'Paste a news link here...', color: '#eaf8ff' },
 ];
 
+const checkTypes = [
+  { title: 'Text Check', emoji: '📝', note: 'Paste the headline or article text. Watch for dramatic words and missing sources.' },
+  { title: 'Vdo', emoji: '🎬', note: 'Share a video link or title. Look out for edits, cuts, and out-of-context clips.' },
+  { title: 'Audio', emoji: '🎧', note: 'Add an audio link or describe the clip. Listen for cuts and unverifiable claims.' },
+  { title: 'Links', emoji: '🔗', note: 'Paste the article URL. Check the publisher, the date, and whether other outlets report it.' },
+  { title: 'Images / ss', emoji: '🖼️', note: 'Add an image or screenshot. Reverse-search it to see where it first appeared.' },
+];
+
 const floatingPopups = [
   { text: 'Wait... is this real? 🤔', bg: '#ffe7f1', top: 30, left: -10, rotate: '-6deg' },
   { text: 'Check before you share! ✨', bg: '#e7ebff', top: 110, right: -20, rotate: '6deg' },
@@ -48,7 +56,8 @@ const floatingPopups = [
 ];
 
 function App() {
-  const [progress, setProgress] = useState(0);
+  const [lineProgress, setLineProgress] = useState(0);
+  const timelineRef = useRef(null);
   const [selected, setSelected] = useState('Text');
   const [value, setValue] = useState('');
   const [openResult, setOpenResult] = useState(false);
@@ -58,13 +67,20 @@ function App() {
 
   useEffect(() => {
     const onScroll = () => {
-      const height = document.documentElement.scrollHeight - window.innerHeight;
-      const scrolled = height > 0 ? (window.scrollY / height) * 100 : 0;
-      setProgress(scrolled);
+      const el = timelineRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const total = rect.height || 1;
+      const passed = Math.min(Math.max(window.innerHeight * 0.45 - rect.top, 0), total);
+      setLineProgress(Math.round((passed / total) * 100));
     };
     window.addEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
     onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   const activeOption = inputOptions.find((o) => o.key === selected);
@@ -72,25 +88,11 @@ function App() {
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', position: 'relative', overflowX: 'hidden' }}>
-      {/* Scroll follow line */}
-      <Box sx={{ position: 'fixed', top: 0, left: 0, width: '100%', height: 8, bgcolor: '#f3e9f7', zIndex: 2000 }}>
-        <Box
-          sx={{
-            height: '100%',
-            width: `${progress}%`,
-            background: 'linear-gradient(90deg, #ff9ec2, #ffd28f, #8fd3ff, #7fd6b5)',
-            borderRadius: '0 999px 999px 0',
-            transition: 'width 0.1s ease-out',
-          }}
-        />
-      </Box>
-
       {/* Navbar */}
       <Box
         sx={{
-          mt: '8px',
           position: 'sticky',
-          top: 8,
+          top: 0,
           zIndex: 1200,
           bgcolor: 'rgba(255,250,252,0.92)',
           backdropFilter: 'blur(10px)',
@@ -355,19 +357,72 @@ function App() {
           </Stack>
         </Paper>
 
-        {/* Playful info bubbles */}
-        <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ mt: 4 }}>
-          {[
-            { title: 'Text Check', text: 'Spot dramatic words and suspicious claims.', bg: '#fff0f5', emoji: '📝' },
-            { title: 'Vdo / Audio', text: 'Be careful with clips that may be edited or out of context.', bg: '#eef5ff', emoji: '🎬' },
-            { title: 'Images / Link', text: 'Screenshots and links can be faked. Verify the source.', bg: '#effbf5', emoji: '🖼️' },
-          ].map((card) => (
-            <Paper key={card.title} elevation={0} sx={{ flex: 1, p: 2.5, borderRadius: 4, bgcolor: card.bg, border: '1px solid #f0e6f2' }}>
-              <Typography variant="h6" sx={{ mb: 0.5 }}>{card.emoji} {card.title}</Typography>
-              <Typography variant="body2" color="text.secondary">{card.text}</Typography>
-            </Paper>
-          ))}
-        </Stack>
+        {/* Check by type — vertical following line */}
+        <Box sx={{ mt: 5 }}>
+          <Typography variant="h5" fontWeight={800} sx={{ color: '#5f5a86', mb: 0.5 }}>
+            Check by type
+          </Typography>
+          <Typography color="text.secondary" sx={{ mb: 2.5 }}>
+            Each kind of content needs a different look. Follow the line down.
+          </Typography>
+
+          <Box ref={timelineRef} sx={{ position: 'relative', pl: 0 }}>
+            {/* Base line */}
+            <Box
+              sx={{
+                position: 'absolute',
+                left: 19,
+                top: 8,
+                bottom: 8,
+                width: 4,
+                borderRadius: 999,
+                bgcolor: '#efe7f7',
+              }}
+            />
+            {/* Following fill */}
+            <Box
+              sx={{
+                position: 'absolute',
+                left: 19,
+                top: 8,
+                width: 4,
+                borderRadius: 999,
+                height: lineProgress <= 0 ? 0 : `calc(${lineProgress}% - 16px)`,
+                maxHeight: 'calc(100% - 16px)',
+                bgcolor: '#b9a9e8',
+                transition: 'height 0.15s linear',
+              }}
+            />
+
+            <Stack spacing={2}>
+              {checkTypes.map((item) => (
+                <Stack key={item.title} direction="row" spacing={2} alignItems="flex-start">
+                  <Box sx={{ width: 40, display: 'flex', justifyContent: 'center', pt: 2, zIndex: 1 }}>
+                    <Box sx={{ width: 14, height: 14, borderRadius: '50%', bgcolor: '#b9a9e8', border: '3px solid #fffafc' }} />
+                  </Box>
+                  <Paper
+                    elevation={0}
+                    sx={{
+                      flex: 1,
+                      p: 2,
+                      borderRadius: 4,
+                      bgcolor: '#fff',
+                      border: '1px solid #f0e6f2',
+                      boxShadow: '0 6px 18px rgba(180, 150, 200, 0.08)',
+                    }}
+                  >
+                    <Typography variant="subtitle1" fontWeight={800} sx={{ color: '#5f5a86' }}>
+                      {item.emoji} {item.title}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.3, lineHeight: 1.7 }}>
+                      {item.note}
+                    </Typography>
+                  </Paper>
+                </Stack>
+              ))}
+            </Stack>
+          </Box>
+        </Box>
 
         {/* Extra section for scroll */}
         <Box sx={{ mt: 5, p: { xs: 2.5, md: 4 }, borderRadius: 5, bgcolor: '#fff7ea', border: '2px dashed #f2dfbc' }}>
