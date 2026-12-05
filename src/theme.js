@@ -4,43 +4,47 @@ const theme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#7c9cc9',
-      light: '#dce9f8',
+      main: '#7b8fe6',
+      light: '#e7ebff',
       contrastText: '#ffffff',
     },
     secondary: {
-      main: '#f2a7b3',
-      light: '#fde7eb',
+      main: '#ff9ec2',
+      light: '#ffe7f1',
     },
     success: {
-      main: '#7ec8a0',
-      light: '#e8f7ef',
+      main: '#7fd6b5',
+      light: '#e8fbf3',
     },
     warning: {
-      main: '#f2c98a',
-      light: '#fff6e3',
+      main: '#ffd28f',
+      light: '#fff7e2',
+    },
+    info: {
+      main: '#8fd3ff',
+      light: '#eaf8ff',
     },
     background: {
-      default: '#fbf8ff',
+      default: '#fffafc',
       paper: '#ffffff',
     },
     text: {
-      primary: '#3f3d56',
-      secondary: '#6f6c8f',
+      primary: '#4a4268',
+      secondary: '#7a7394',
     },
   },
   typography: {
-    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+    fontFamily: '"Trebuchet MS", "Poppins", "Roboto", "Helvetica", "Arial", sans-serif',
     h2: {
-      fontWeight: 800,
+      fontWeight: 900,
       letterSpacing: '-0.02em',
     },
     h3: {
       fontWeight: 800,
-      letterSpacing: '-0.02em',
+      letterSpacing: '-0.01em',
     },
-    h6: {
-      fontWeight: 700,
+    h4: {
+      fontWeight: 800,
     },
     button: {
       textTransform: 'none',
@@ -48,7 +52,7 @@ const theme = createTheme({
     },
   },
   shape: {
-    borderRadius: 16,
+    borderRadius: 18,
   },
 });
 
