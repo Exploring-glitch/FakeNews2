@@ -254,6 +254,9 @@ function App() {
             border: '1px solid #f0e6f2',
             bgcolor: '#ffffff',
             boxShadow: '0 16px 40px rgba(180, 150, 200, 0.12)',
+            maxWidth: 900,
+            width: '100%',
+            mx: 'auto',
           }}
         >
           <Stack spacing={2.5}>
