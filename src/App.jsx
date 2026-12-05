@@ -343,12 +343,12 @@ function App() {
           </Typography>
 
           <Box ref={timelineRef} sx={{ position: 'relative' }}>
-            {/* Base line — centered on desktop, left on mobile */}
+            {/* Base line — centered on large screens, left on mobile/tablet */}
             <Box
               sx={{
                 position: 'absolute',
-                left: { xs: 19, md: '50%' },
-                transform: { md: 'translateX(-50%)' },
+                left: { xs: 19, lg: '50%' },
+                transform: { lg: 'translateX(-50%)' },
                 top: 8,
                 bottom: 8,
                 width: 4,
@@ -360,8 +360,8 @@ function App() {
             <Box
               sx={{
                 position: 'absolute',
-                left: { xs: 19, md: '50%' },
-                transform: { md: 'translateX(-50%)' },
+                left: { xs: 19, lg: '50%' },
+                transform: { lg: 'translateX(-50%)' },
                 top: 8,
                 width: 4,
                 borderRadius: 999,
@@ -372,20 +372,20 @@ function App() {
               }}
             />
 
-            <Stack spacing={{ xs: 2, md: 3 }}>
+            <Stack spacing={{ xs: 1.5, sm: 2, lg: 3 }}>
               {checkTypes.map((item, index) => {
                 const isLeft = index % 2 === 0;
                 return (
-                  <Box key={item.title} sx={{ position: 'relative' }}>
+                  <Box key={item.title} sx={{ position: 'relative', minWidth: 0 }}>
                     {/* Dot */}
                     <Box
                       sx={{
                         position: 'absolute',
-                        top: 26,
-                        left: { xs: 14, md: '50%' },
-                        transform: { md: 'translateX(-50%)' },
-                        width: 14,
-                        height: 14,
+                        top: { xs: 22, sm: 24, lg: 26 },
+                        left: { xs: 14, lg: '50%' },
+                        transform: { lg: 'translateX(-50%)' },
+                        width: { xs: 12, sm: 14 },
+                        height: { xs: 12, sm: 14 },
                         borderRadius: '50%',
                         bgcolor: '#b9a9e8',
                         border: '3px solid #fffafc',
@@ -394,23 +394,29 @@ function App() {
                     />
                     <Box
                       sx={{
-                        pl: { xs: 6, md: 0 },
-                        display: { md: 'flex' },
-                        justifyContent: { md: isLeft ? 'flex-start' : 'flex-end' },
+                        pl: { xs: 5, sm: 6, lg: 0 },
+                        display: { lg: 'flex' },
+                        justifyContent: { lg: isLeft ? 'flex-start' : 'flex-end' },
+                        minWidth: 0,
                       }}
                     >
                       <Paper
                         elevation={0}
                         sx={{
-                          width: { xs: '100%', md: 'calc(50% - 28px)' },
-                          p: 2,
-                          borderRadius: 4,
+                          width: { xs: '100%', lg: 'calc(50% - 32px)' },
+                          p: { xs: 1.75, sm: 2 },
+                          borderRadius: 3,
                           bgcolor: '#fff',
                           border: '1px solid #f0e6f2',
                           boxShadow: '0 6px 18px rgba(180, 150, 200, 0.08)',
+                          minWidth: 0,
                         }}
                       >
-                        <Typography variant="subtitle1" fontWeight={800} sx={{ color: '#5f5a86' }}>
+                        <Typography
+                          variant="subtitle1"
+                          fontWeight={800}
+                          sx={{ color: '#5f5a86', fontSize: { xs: '1rem', sm: '1.05rem' } }}
+                        >
                           {item.emoji} {item.title}
                         </Typography>
                         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.3, lineHeight: 1.7 }}>
