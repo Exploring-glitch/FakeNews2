@@ -15,6 +15,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
+import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import AudiotrackIcon from '@mui/icons-material/Audiotrack';
 import CampaignIcon from '@mui/icons-material/Campaign';
@@ -400,20 +401,33 @@ function App() {
         </Box>
 
         {/* Extra section for scroll */}
-        <Box sx={{ mt: 5, p: { xs: 2.5, md: 4 }, borderRadius: 5, bgcolor: '#fff7ea', border: '2px dashed #f2dfbc' }}>
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} alignItems={{ md: 'center' }} justifyContent="space-between">
-            <Box>
-              <Typography variant="h5" fontWeight={800} sx={{ color: '#7a6548' }}>
-                The golden rule 🌟
-              </Typography>
-              <Typography color="text.secondary" sx={{ mt: 1, lineHeight: 1.8 }}>
-                If a news feels too shocking, too perfect, or too angry-making... pause. Check the source. Know its truth.
-              </Typography>
-            </Box>
-            <Button variant="contained" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} sx={{ bgcolor: '#ffd89f', color: '#6a563d', boxShadow: 'none', py: 0.5, '&:hover': { bgcolor: '#ffcc84' } }}>
-              Back to top
-            </Button>
-          </Stack>
+        <Box
+          sx={{
+            mt: 5,
+            maxWidth: 900,
+            width: '100%',
+            mx: 'auto',
+            p: { xs: 2.5, md: 4 },
+            borderRadius: 5,
+            bgcolor: '#fff7ea',
+            border: '1px solid #f5e6c8',
+            textAlign: 'center',
+          }}
+        >
+          <Typography variant="h5" fontWeight={800} sx={{ color: '#7a6548', mb: 1 }}>
+            The golden rule 🌟
+          </Typography>
+          <Typography color="text.secondary" sx={{ lineHeight: 1.8, maxWidth: 620, mx: 'auto', mb: 2.5 }}>
+            If a news feels too shocking, too perfect, or too angry-making... pause. Check the source. Know its truth.
+          </Typography>
+          <Button
+            variant="contained"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            startIcon={<ArrowUpwardIcon />}
+            sx={{ bgcolor: '#ffd89f', color: '#6a563d', boxShadow: 'none', borderRadius: 999, px: 3, '&:hover': { bgcolor: '#ffcc84' } }}
+          >
+            Back to top
+          </Button>
         </Box>
       </Container>
 
