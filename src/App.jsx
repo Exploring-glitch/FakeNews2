@@ -301,7 +301,7 @@ function App() {
         <Paper
           elevation={0}
           sx={{
-            p: { xs: 2.5, md: 4 },
+            p: { xs: 2, sm: 2.5, md: 4 },
             borderRadius: 5,
             border: '1px solid #f0e6f2',
             bgcolor: '#ffffff',
@@ -309,23 +309,29 @@ function App() {
             maxWidth: 900,
             width: '100%',
             mx: 'auto',
+            boxSizing: 'border-box',
+            overflow: 'hidden',
           }}
         >
-          <Stack spacing={2.5}>
-            <Box>
-              <Typography variant="h5" fontWeight={800} sx={{ color: '#5f5a86', mb: 0.5 }}>
+          <Stack spacing={2.5} sx={{ minWidth: 0 }}>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography
+                variant="h5"
+                fontWeight={800}
+                sx={{ color: '#5f5a86', mb: 0.5, fontSize: { xs: '1.3rem', sm: '1.5rem' }, wordBreak: 'break-word' }}
+              >
                 What do you want to check?
               </Typography>
-              <Typography color="text.secondary">
+              <Typography color="text.secondary" sx={{ wordBreak: 'break-word' }}>
                 Pick an input type and add your content to get started.
               </Typography>
             </Box>
 
-            <Box>
+            <Box sx={{ minWidth: 0 }}>
               <Typography variant="subtitle2" fontWeight={700} sx={{ color: '#726a93', mb: 1 }}>
                 Input type
               </Typography>
-              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+              <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', minWidth: 0 }}>
                 {inputOptions.map((option) => (
                   <Button
                     key={option.key}
@@ -335,6 +341,7 @@ function App() {
                     sx={{
                       borderRadius: 999,
                       px: 2,
+                      maxWidth: '100%',
                       borderColor: '#ecd9ea',
                       bgcolor: selected === option.key ? 'primary.main' : option.color,
                       color: selected === option.key ? '#fff' : '#6f6a8f',
@@ -348,7 +355,7 @@ function App() {
               </Stack>
             </Box>
 
-            <Box>
+            <Box sx={{ minWidth: 0 }}>
               <Typography variant="subtitle2" fontWeight={700} sx={{ color: '#726a93', mb: 1 }}>
                 {activeOption?.label} content
               </Typography>
@@ -359,7 +366,11 @@ function App() {
                 value={value}
                 onChange={(e) => setValue(e.target.value)}
                 placeholder={activeOption?.placeholder}
-                sx={{ '& .MuiOutlinedInput-root': { bgcolor: '#fbfaff' } }}
+                sx={{
+                  minWidth: 0,
+                  '& .MuiOutlinedInput-root': { bgcolor: '#fbfaff' },
+                  '& .MuiInputBase-input': { minWidth: 0 },
+                }}
               />
             </Box>
 
