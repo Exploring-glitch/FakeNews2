@@ -52,7 +52,6 @@ const floatingPopups = [
   { text: 'Wait... is this real? 🤔', bg: '#ffe7f1', top: 30, left: -10, rotate: '-6deg' },
   { text: 'Check before you share! ✨', bg: '#e7ebff', top: 110, right: -20, rotate: '6deg' },
   { text: 'Source? Source? Source? 🔍', bg: '#e8fbf3', bottom: 10, left: 10, rotate: '4deg' },
-  { text: 'Don’t fall for the bait! 🎣', bg: '#fff7e2', bottom: 40, right: 10, rotate: '-5deg' },
 ];
 
 function App() {
