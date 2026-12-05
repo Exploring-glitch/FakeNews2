@@ -40,9 +40,10 @@ const inputOptions = [
 ];
 
 const floatingPopups = [
-  { text: 'Wait... is this real? 🤔', bg: '#ffe7f1', top: { xs: 'auto', md: 40 }, left: { xs: 'auto', md: -10 }, rotate: '-6deg' },
-  { text: 'Check before you share! ✨', bg: '#e7ebff', top: { xs: 'auto', md: 120 }, right: { xs: 'auto', md: -20 }, rotate: '6deg' },
-  { text: 'Source? Source? Source? 🔍', bg: '#e8fbf3', bottom: { xs: 'auto', md: 30 }, left: { xs: 'auto', md: 10 }, rotate: '4deg' },
+  { text: 'Wait... is this real? 🤔', bg: '#ffe7f1', top: 30, left: -10, rotate: '-6deg' },
+  { text: 'Check before you share! ✨', bg: '#e7ebff', top: 110, right: -20, rotate: '6deg' },
+  { text: 'Source? Source? Source? 🔍', bg: '#e8fbf3', bottom: 10, left: 10, rotate: '4deg' },
+  { text: 'Don’t fall for the bait! 🎣', bg: '#fff7e2', bottom: 40, right: 10, rotate: '-5deg' },
 ];
 
 function App() {
@@ -166,6 +167,12 @@ function App() {
           <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 3, flexWrap: 'wrap' }}>
             {['🫧 Static demo', '🌈 Pastel vibes', '🕵️ Spot the fakes'].map((tag) => (
               <Chip key={tag} label={tag} sx={{ bgcolor: '#fff', border: '1px solid #f0e3f2' }} />
+            ))}
+          </Stack>
+
+          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 2, flexWrap: 'wrap', display: { xs: 'flex', md: 'none' } }}>
+            {floatingPopups.map((p) => (
+              <Chip key={p.text} label={p.text} sx={{ bgcolor: p.bg, fontWeight: 700, color: '#6a5f86' }} />
             ))}
           </Stack>
         </Box>
