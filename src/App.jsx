@@ -342,12 +342,13 @@ function App() {
             Each kind of content needs a different look. Follow the line down.
           </Typography>
 
-          <Box ref={timelineRef} sx={{ position: 'relative', pl: 0 }}>
-            {/* Base line */}
+          <Box ref={timelineRef} sx={{ position: 'relative' }}>
+            {/* Base line — centered on desktop, left on mobile */}
             <Box
               sx={{
                 position: 'absolute',
-                left: 19,
+                left: { xs: 19, md: '50%' },
+                transform: { md: 'translateX(-50%)' },
                 top: 8,
                 bottom: 8,
                 width: 4,
@@ -359,7 +360,8 @@ function App() {
             <Box
               sx={{
                 position: 'absolute',
-                left: 19,
+                left: { xs: 19, md: '50%' },
+                transform: { md: 'translateX(-50%)' },
                 top: 8,
                 width: 4,
                 borderRadius: 999,
@@ -370,32 +372,55 @@ function App() {
               }}
             />
 
-            <Stack spacing={2}>
-              {checkTypes.map((item) => (
-                <Stack key={item.title} direction="row" spacing={2} alignItems="flex-start">
-                  <Box sx={{ width: 40, display: 'flex', justifyContent: 'center', pt: 2, zIndex: 1 }}>
-                    <Box sx={{ width: 14, height: 14, borderRadius: '50%', bgcolor: '#b9a9e8', border: '3px solid #fffafc' }} />
+            <Stack spacing={{ xs: 2, md: 3 }}>
+              {checkTypes.map((item, index) => {
+                const isLeft = index % 2 === 0;
+                return (
+                  <Box key={item.title} sx={{ position: 'relative' }}>
+                    {/* Dot */}
+                    <Box
+                      sx={{
+                        position: 'absolute',
+                        top: 26,
+                        left: { xs: 14, md: '50%' },
+                        transform: { md: 'translateX(-50%)' },
+                        width: 14,
+                        height: 14,
+                        borderRadius: '50%',
+                        bgcolor: '#b9a9e8',
+                        border: '3px solid #fffafc',
+                        zIndex: 1,
+                      }}
+                    />
+                    <Box
+                      sx={{
+                        pl: { xs: 6, md: 0 },
+                        display: { md: 'flex' },
+                        justifyContent: { md: isLeft ? 'flex-start' : 'flex-end' },
+                      }}
+                    >
+                      <Paper
+                        elevation={0}
+                        sx={{
+                          width: { xs: '100%', md: 'calc(50% - 28px)' },
+                          p: 2,
+                          borderRadius: 4,
+                          bgcolor: '#fff',
+                          border: '1px solid #f0e6f2',
+                          boxShadow: '0 6px 18px rgba(180, 150, 200, 0.08)',
+                        }}
+                      >
+                        <Typography variant="subtitle1" fontWeight={800} sx={{ color: '#5f5a86' }}>
+                          {item.emoji} {item.title}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.3, lineHeight: 1.7 }}>
+                          {item.note}
+                        </Typography>
+                      </Paper>
+                    </Box>
                   </Box>
-                  <Paper
-                    elevation={0}
-                    sx={{
-                      flex: 1,
-                      p: 2,
-                      borderRadius: 4,
-                      bgcolor: '#fff',
-                      border: '1px solid #f0e6f2',
-                      boxShadow: '0 6px 18px rgba(180, 150, 200, 0.08)',
-                    }}
-                  >
-                    <Typography variant="subtitle1" fontWeight={800} sx={{ color: '#5f5a86' }}>
-                      {item.emoji} {item.title}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.3, lineHeight: 1.7 }}>
-                      {item.note}
-                    </Typography>
-                  </Paper>
-                </Stack>
-              ))}
+                );
+              })}
             </Stack>
           </Box>
         </Box>
