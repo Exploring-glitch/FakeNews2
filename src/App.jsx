@@ -109,7 +109,7 @@ function App() {
               KnowIT
             </Typography>
 
-            <Stack direction="row" spacing={0.5} alignItems="center" sx={{ flexWrap: 'wrap', justifyContent: { xs: 'flex-start', sm: 'flex-end' } }}>
+            <Stack direction="row" spacing={0.5} alignItems="center" sx={{ flexWrap: 'wrap', justifyContent: 'flex-end', ml: { sm: 'auto' } }}>
               <Button
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 sx={{ color: '#6f7fe0', fontWeight: 900, bgcolor: '#eef0ff', borderRadius: 999, px: 2 }}
@@ -117,16 +117,12 @@ function App() {
                 Home
               </Button>
               <Button
-                color="inherit"
-                onClick={() => document.getElementById('news')?.scrollIntoView({ behavior: 'smooth' })}
-                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 2 }}
+                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 2, cursor: 'default' }}
               >
                 News
               </Button>
               <Button
-                color="inherit"
-                onClick={() => setOpenHistory(true)}
-                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 2 }}
+                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 2, cursor: 'default' }}
               >
                 History
               </Button>
