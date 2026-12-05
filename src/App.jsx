@@ -238,13 +238,7 @@ function App() {
             fools you.
           </Typography>
 
-          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 3, flexWrap: 'wrap' }}>
-            {['🫧 Static demo', '🌈 Pastel vibes', '🕵️ Spot the fakes'].map((tag) => (
-              <Chip key={tag} label={tag} sx={{ bgcolor: '#fff', border: '1px solid #f0e3f2' }} />
-            ))}
-          </Stack>
-
-          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 2, flexWrap: 'wrap', display: { xs: 'flex', md: 'none' } }}>
+          <Stack direction="row" spacing={1} justifyContent="center" sx={{ mt: 3, flexWrap: 'wrap', display: { xs: 'flex', md: 'none' } }}>
             {floatingPopups.map((p) => (
               <Chip key={p.text} label={p.text} sx={{ bgcolor: p.bg, fontWeight: 700, color: '#6a5f86' }} />
             ))}
@@ -288,7 +282,7 @@ function App() {
             What do you want to check?
           </Typography>
           <Typography color="text.secondary" sx={{ mb: 2.5 }}>
-            Pick an input type and test the vibe. (Static demo for now)
+            Pick an input type and add your content to get started.
           </Typography>
 
           <Stack direction="row" spacing={1} sx={{ mb: 3, flexWrap: 'wrap' }}>
@@ -453,7 +447,7 @@ function App() {
         <DialogContent>
           <Stack spacing={2}>
             <Alert severity="info" sx={{ borderRadius: 3, bgcolor: '#eef5ff' }}>
-              This is a static demo result. No real fact-checking happened (yet!).
+              This is a demo result. No real fact-checking happened (yet!).
             </Alert>
             <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>
               <strong>Input type:</strong> {selected}
@@ -516,7 +510,7 @@ function App() {
                 <Typography variant="body2" color="text.secondary">{item}</Typography>
               </Paper>
             ))}
-            <Typography variant="caption" color="text.secondary">Sample history for this static demo.</Typography>
+            <Typography variant="caption" color="text.secondary">Sample history for this demo.</Typography>
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
