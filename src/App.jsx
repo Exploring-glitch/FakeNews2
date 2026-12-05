@@ -85,7 +85,10 @@ function App() {
       <Box sx={{ mt: '8px', bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2 }}>
         <Container maxWidth="lg">
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} alignItems={{ md: 'center' }}>
-            <Chip icon={<CampaignIcon />} label="Current News" sx={{ bgcolor: '#ffdeea', color: '#8a4f68', fontWeight: 700, width: 'fit-content' }} />
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#ff7fa8', boxShadow: '0 0 0 4px #ffe3ec' }} />
+              <Chip icon={<CampaignIcon />} label="Current News" sx={{ bgcolor: '#ffdeea', color: '#8a4f68', fontWeight: 700, width: 'fit-content' }} />
+            </Stack>
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
               {newsItems.map((item) => (
                 <Chip
