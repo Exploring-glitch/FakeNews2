@@ -245,26 +245,6 @@ function App() {
           </Stack>
         </Box>
 
-        {/* Current news cards */}
-        <Box id="news" sx={{ mb: 4, scrollMarginTop: '90px' }}>
-          <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1.5 }}>
-            <Typography variant="h5" fontWeight={800} sx={{ color: '#5f5a86' }}>Current News Buzz</Typography>
-            <Chip label="top picks" size="small" sx={{ bgcolor: '#fff0f6', color: '#b06b86' }} />
-          </Stack>
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>
-            {[
-              { title: 'Viral clip checked', desc: 'A trending video turns out to be old footage reused in a new context.', color: '#fff0f5' },
-              { title: 'Headline hype alert', desc: 'A shocking claim spreads fast, but trusted reports tell a calmer story.', color: '#eef5ff' },
-              { title: 'Screenshot mystery', desc: 'A viral screenshot has no source. Always verify before you believe.', color: '#effbf5' },
-            ].map((n) => (
-              <Paper key={n.title} elevation={0} sx={{ flex: 1, p: 2.2, borderRadius: 4, bgcolor: n.color, border: '1px solid #efe3ef' }}>
-                <Typography fontWeight={800} sx={{ mb: 0.5, color: '#5f5a86' }}>{n.title}</Typography>
-                <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>{n.desc}</Typography>
-              </Paper>
-            ))}
-          </Stack>
-        </Box>
-
         {/* Input section */}
         <Paper
           elevation={0}
