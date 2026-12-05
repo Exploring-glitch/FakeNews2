@@ -104,7 +104,7 @@ function App() {
             sx={{
               display: 'flex',
               flexDirection: { xs: 'column', sm: 'row' },
-              alignItems: { xs: 'flex-start', sm: 'center' },
+              alignItems: 'center',
               justifyContent: 'space-between',
               width: '100%',
               gap: 1,
@@ -119,10 +119,11 @@ function App() {
               sx={{
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'flex-end',
+                justifyContent: { xs: 'center', sm: 'flex-end' },
                 gap: 0.5,
                 flexWrap: 'wrap',
-                ml: 'auto',
+                ml: { xs: 0, sm: 'auto' },
+                width: { xs: '100%', sm: 'auto' },
               }}
             >
               <Button
@@ -156,12 +157,12 @@ function App() {
       {/* Current news top strip */}
       <Box sx={{ bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2 }}>
         <Container maxWidth="lg">
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} alignItems={{ md: 'center' }}>
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} alignItems={{ xs: 'center', md: 'center' }}>
             <Stack direction="row" spacing={1} alignItems="center">
               <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#ff7fa8', boxShadow: '0 0 0 4px #ffe3ec' }} />
               <Chip icon={<CampaignIcon />} label="Current News" sx={{ bgcolor: '#ffdeea', color: '#8a4f68', fontWeight: 700, width: 'fit-content' }} />
             </Stack>
-            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: { xs: 'center', md: 'flex-start' } }}>
               {newsItems.map((item) => (
                 <Chip
                   key={item}
@@ -215,7 +216,7 @@ function App() {
             variant="h2"
             component="h1"
             sx={{
-              fontSize: { xs: '3rem', md: '5rem' },
+              fontSize: { xs: '2.6rem', sm: '3.4rem', md: '5rem' },
               lineHeight: 1,
               color: '#6f7fe0',
               textShadow: '3px 3px 0 #ffe1ec',
@@ -227,7 +228,7 @@ function App() {
             variant="h4"
             sx={{
               mt: 1.5,
-              fontSize: { xs: '1.4rem', md: '2rem' },
+              fontSize: { xs: '1.25rem', sm: '1.6rem', md: '2rem' },
               color: '#ff8fb6',
               fontWeight: 800,
             }}
@@ -320,13 +321,19 @@ function App() {
                 sx={{
                   borderRadius: 999,
                   px: 3,
+                  width: { xs: '100%', sm: 'auto' },
                   boxShadow: 'none',
                   background: 'linear-gradient(90deg, #7b8fe6, #ff9ec2)',
                 }}
               >
                 Check the Truth
               </Button>
-              <Button variant="outlined" size="large" onClick={() => setOpenTip(true)} sx={{ borderRadius: 999, borderColor: '#ecd9ea', color: '#6f6a8f' }}>
+              <Button
+                variant="outlined"
+                size="large"
+                onClick={() => setOpenTip(true)}
+                sx={{ borderRadius: 999, borderColor: '#ecd9ea', color: '#6f6a8f', width: { xs: '100%', sm: 'auto' } }}
+              >
                 Get a quick tip
               </Button>
             </Stack>
@@ -470,6 +477,7 @@ function App() {
               endIcon={<ArrowUpwardIcon />}
               sx={{
                 flexShrink: 0,
+                width: { xs: '100%', sm: 'auto' },
                 color: '#6a5f4f',
                 border: '1px solid #ddd3c2',
                 borderRadius: 2,
