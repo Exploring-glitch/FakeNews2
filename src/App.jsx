@@ -407,27 +407,49 @@ function App() {
             maxWidth: 900,
             width: '100%',
             mx: 'auto',
-            p: { xs: 2.5, md: 4 },
-            borderRadius: 5,
-            bgcolor: '#fff7ea',
-            border: '1px solid #f5e6c8',
-            textAlign: 'center',
+            p: { xs: 3, md: 4 },
+            borderRadius: 3,
+            bgcolor: '#ffffff',
+            border: '1px solid #ece7df',
+            borderLeft: '4px solid #c9a96a',
+            boxShadow: '0 8px 24px rgba(120, 100, 80, 0.06)',
           }}
         >
-          <Typography variant="h5" fontWeight={800} sx={{ color: '#7a6548', mb: 1 }}>
-            The golden rule 🌟
-          </Typography>
-          <Typography color="text.secondary" sx={{ lineHeight: 1.8, maxWidth: 620, mx: 'auto', mb: 2.5 }}>
-            If a news feels too shocking, too perfect, or too angry-making... pause. Check the source. Know its truth.
-          </Typography>
-          <Button
-            variant="contained"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            startIcon={<ArrowUpwardIcon />}
-            sx={{ bgcolor: '#ffd89f', color: '#6a563d', boxShadow: 'none', borderRadius: 999, px: 3, '&:hover': { bgcolor: '#ffcc84' } }}
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={2.5}
+            alignItems={{ sm: 'center' }}
+            justifyContent="space-between"
           >
-            Back to top
-          </Button>
+            <Box>
+              <Typography
+                variant="overline"
+                sx={{ color: '#a8894f', fontWeight: 700, letterSpacing: 1.5 }}
+              >
+                The golden rule
+              </Typography>
+              <Typography
+                sx={{ color: '#3f3a33', fontWeight: 600, fontSize: { xs: '1rem', md: '1.15rem' }, lineHeight: 1.6, mt: 0.5 }}
+              >
+                If a story feels too shocking, too perfect, or too anger-making — pause. Check the source. Know its truth.
+              </Typography>
+            </Box>
+            <Button
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              endIcon={<ArrowUpwardIcon />}
+              sx={{
+                flexShrink: 0,
+                color: '#6a5f4f',
+                border: '1px solid #ddd3c2',
+                borderRadius: 2,
+                px: 2.5,
+                py: 1,
+                '&:hover': { bgcolor: '#faf7f2', borderColor: '#c9a96a' },
+              }}
+            >
+              Back to top
+            </Button>
+          </Stack>
         </Box>
       </Container>
 
