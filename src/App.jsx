@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   Alert,
+  Avatar,
   Box,
   Button,
   Chip,
@@ -52,6 +53,7 @@ function App() {
   const [value, setValue] = useState('');
   const [openResult, setOpenResult] = useState(false);
   const [openTip, setOpenTip] = useState(false);
+  const [openHistory, setOpenHistory] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -82,8 +84,54 @@ function App() {
         />
       </Box>
 
+      {/* Navbar */}
+      <Box
+        sx={{
+          mt: '8px',
+          position: 'sticky',
+          top: 8,
+          zIndex: 1200,
+          bgcolor: 'rgba(255,250,252,0.92)',
+          backdropFilter: 'blur(10px)',
+          borderBottom: '1px solid #f1e3ec',
+        }}
+      >
+        <Container maxWidth="lg">
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={1.5}
+            alignItems={{ sm: 'center' }}
+            justifyContent="space-between"
+            sx={{ py: 1.2 }}
+          >
+            <Typography variant="h6" sx={{ fontWeight: 900, color: '#6f7fe0' }}>
+              KnowIT
+            </Typography>
+
+            <Stack direction="row" spacing={1} alignItems="center" sx={{ flexWrap: 'wrap' }}>
+              <Button color="inherit" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} sx={{ color: '#5f5a86' }}>
+                Home
+              </Button>
+              <Button color="inherit" onClick={() => document.getElementById('news')?.scrollIntoView({ behavior: 'smooth' })} sx={{ color: '#5f5a86' }}>
+                News
+              </Button>
+              <Button color="inherit" onClick={() => setOpenHistory(true)} sx={{ color: '#5f5a86' }}>
+                History
+              </Button>
+              <Stack direction="row" spacing={1} alignItems="center" sx={{ ml: { sm: 1 }, pl: { sm: 1.5 }, borderLeft: { sm: '1px solid #ecdfea' } }}>
+                <Avatar sx={{ width: 32, height: 32, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 14, fontWeight: 700 }}>A</Avatar>
+                <Box>
+                  <Typography variant="body2" sx={{ fontWeight: 700, lineHeight: 1.1, color: '#5f5a86' }}>Alex</Typography>
+                  <Typography variant="caption" color="text.secondary">Sample profile</Typography>
+                </Box>
+              </Stack>
+            </Stack>
+          </Stack>
+        </Container>
+      </Box>
+
       {/* Current news top strip */}
-      <Box sx={{ mt: '8px', bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2 }}>
+      <Box sx={{ bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2 }}>
         <Container maxWidth="lg">
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} alignItems={{ md: 'center' }}>
             <Stack direction="row" spacing={1} alignItems="center">
@@ -182,7 +230,7 @@ function App() {
         </Box>
 
         {/* Current news cards */}
-        <Box sx={{ mb: 4 }}>
+        <Box id="news" sx={{ mb: 4, scrollMarginTop: '90px' }}>
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1.5 }}>
             <Typography variant="h5" fontWeight={800} sx={{ color: '#5f5a86' }}>Current News Buzz</Typography>
             <Chip label="top picks" size="small" sx={{ bgcolor: '#fff0f6', color: '#b06b86' }} />
@@ -283,9 +331,6 @@ function App() {
             <Button variant="outlined" size="large" onClick={() => setOpenTip(true)} sx={{ borderRadius: 999, borderColor: '#ecd9ea', color: '#6f6a8f' }}>
               Get a quick tip
             </Button>
-            <Typography variant="body2" color="text.secondary">
-              No real AI here yet — just a cute static demo.
-            </Typography>
           </Stack>
         </Paper>
 
@@ -314,7 +359,7 @@ function App() {
                 If a news feels too shocking, too perfect, or too angry-making... pause. Check the source. Know its truth.
               </Typography>
             </Box>
-            <Button variant="contained" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} sx={{ bgcolor: '#ffd89f', color: '#6a563d', boxShadow: 'none', '&:hover': { bgcolor: '#ffcc84' } }}>
+            <Button variant="contained" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} sx={{ bgcolor: '#ffd89f', color: '#6a563d', boxShadow: 'none', py: 0.5, '&:hover': { bgcolor: '#ffcc84' } }}>
               Back to top
             </Button>
           </Stack>
@@ -362,6 +407,28 @@ function App() {
           <Button onClick={() => setOpenResult(false)} variant="contained" sx={{ borderRadius: 999, boxShadow: 'none' }}>
             Got it!
           </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* History popup */}
+      <Dialog open={openHistory} onClose={() => setOpenHistory(false)} PaperProps={{ sx: { borderRadius: 5, p: 1, border: '2px solid #e7e1f5' } }}>
+        <DialogTitle sx={{ fontWeight: 800, color: '#6f7fe0' }}>History</DialogTitle>
+        <DialogContent>
+          <Stack spacing={1.5}>
+            {[
+              'Checked a text headline — looked suspicious',
+              'Checked a link — needs a trusted source',
+              'Checked an image/screenshot — verify origin',
+            ].map((item) => (
+              <Paper key={item} elevation={0} sx={{ p: 1.5, borderRadius: 3, bgcolor: '#f8f7ff', border: '1px solid #ece8f7' }}>
+                <Typography variant="body2" color="text.secondary">{item}</Typography>
+              </Paper>
+            ))}
+            <Typography variant="caption" color="text.secondary">Sample history for this static demo.</Typography>
+          </Stack>
+        </DialogContent>
+        <DialogActions sx={{ px: 3, pb: 2 }}>
+          <Button onClick={() => setOpenHistory(false)} sx={{ color: 'text.secondary' }}>Close</Button>
         </DialogActions>
       </Dialog>
 
