@@ -195,15 +195,18 @@ function App() {
         slotProps={{
           paper: {
             sx: {
-              mt: 1.25,
-              minWidth: 220,
-              p: 0.75,
-              borderRadius: 3,
+              mt: 1,
+              width: 'calc(100vw - 32px)',
+              maxWidth: 'none',
+              p: 0,
+              borderRadius: 0,
               border: '1px solid #f1e3ec',
+              borderTop: 0,
               boxShadow: '0 16px 40px rgba(120, 100, 150, 0.16)',
             },
           },
         }}
+        MenuListProps={{ sx: { p: 0 } }}
       >
         <MenuItem
           selected
@@ -213,8 +216,10 @@ function App() {
           }}
           sx={{
             gap: 1.5,
-            mx: 0.5,
-            borderRadius: 2,
+            px: 2.5,
+            py: 1.5,
+            borderRadius: 0,
+            borderLeft: '4px solid #7b8fe6',
             fontWeight: 900,
             color: '#6f7fe0',
             bgcolor: '#eef0ff',
@@ -230,7 +235,15 @@ function App() {
             scrollToNews();
             setNavAnchor(null);
           }}
-          sx={{ gap: 1.5, mx: 0.5, borderRadius: 2, fontWeight: 600, color: '#5f5a86' }}
+          sx={{
+            gap: 1.5,
+            px: 2.5,
+            py: 1.5,
+            borderRadius: 0,
+            borderLeft: '4px solid transparent',
+            fontWeight: 600,
+            color: '#5f5a86',
+          }}
         >
           <NewspaperOutlinedIcon fontSize="small" />
           News
@@ -240,7 +253,15 @@ function App() {
             setOpenHistory(true);
             setNavAnchor(null);
           }}
-          sx={{ gap: 1.5, mx: 0.5, borderRadius: 2, fontWeight: 600, color: '#5f5a86' }}
+          sx={{
+            gap: 1.5,
+            px: 2.5,
+            py: 1.5,
+            borderRadius: 0,
+            borderLeft: '4px solid transparent',
+            fontWeight: 600,
+            color: '#5f5a86',
+          }}
         >
           <HistoryOutlinedIcon fontSize="small" />
           History
@@ -250,7 +271,15 @@ function App() {
             setOpenProfile(true);
             setNavAnchor(null);
           }}
-          sx={{ gap: 1.5, mx: 0.5, borderRadius: 2, fontWeight: 600, color: '#5f5a86' }}
+          sx={{
+            gap: 1.5,
+            px: 2.5,
+            py: 1.5,
+            borderRadius: 0,
+            borderLeft: '4px solid transparent',
+            fontWeight: 600,
+            color: '#5f5a86',
+          }}
         >
           <PersonOutlinedIcon fontSize="small" />
           Profile
