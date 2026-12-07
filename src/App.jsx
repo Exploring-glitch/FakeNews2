@@ -5,14 +5,14 @@ import {
   Box,
   Button,
   Chip,
+  ClickAwayListener,
+  Collapse,
   Container,
   Dialog,
   DialogActions,
   DialogContent,
   DialogTitle,
   IconButton,
-  Menu,
-  MenuItem,
   Paper,
   Stack,
   TextField,
@@ -73,7 +73,7 @@ function App() {
   const [openTip, setOpenTip] = useState(false);
   const [openHistory, setOpenHistory] = useState(false);
   const [openProfile, setOpenProfile] = useState(false);
-  const [navAnchor, setNavAnchor] = useState(null);
+  const [navOpen, setNavOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -102,6 +102,7 @@ function App() {
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', position: 'relative', overflowX: 'hidden' }}>
       {/* Navbar */}
+      <ClickAwayListener onClickAway={() => setNavOpen(false)}>
       <Box
         sx={{
           position: 'sticky',
@@ -168,14 +169,22 @@ function App() {
             {/* Mobile navigation */}
             <Box sx={{ display: { xs: 'flex', sm: 'none' }, alignItems: 'center', gap: 0.5, ml: 'auto' }}>
               <IconButton
-                onClick={(event) => setNavAnchor(event.currentTarget)}
-                aria-label="Open navigation menu"
-                sx={{ color: '#5f5a86' }}
+                onClick={() => setNavOpen((open) => !open)}
+                aria-label={navOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={navOpen}
+                sx={{
+                  color: navOpen ? '#6f7fe0' : '#5f5a86',
+                  bgcolor: navOpen ? '#eef0ff' : 'transparent',
+                  '&:hover': { bgcolor: navOpen ? '#e4e8ff' : '#f4f0f8' },
+                }}
               >
-                <MenuIcon />
+                {navOpen ? <CloseIcon /> : <MenuIcon />}
               </IconButton>
               <Avatar
-                onClick={() => setOpenProfile(true)}
+                onClick={() => {
+                  setOpenProfile(true);
+                  setNavOpen(false);
+                }}
                 sx={{ width: 32, height: 32, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
               >
                 A
@@ -183,108 +192,102 @@ function App() {
             </Box>
           </Box>
         </Container>
-      </Box>
 
-      {/* Mobile navigation menu */}
-      <Menu
-        anchorEl={navAnchor}
-        open={Boolean(navAnchor)}
-        onClose={() => setNavAnchor(null)}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-        slotProps={{
-          paper: {
-            sx: {
-              mt: 1,
-              width: 'calc(100vw - 32px)',
-              maxWidth: 'none',
-              p: 0,
-              borderRadius: 0,
-              border: '1px solid #f1e3ec',
-              borderTop: 0,
-              boxShadow: '0 16px 40px rgba(120, 100, 150, 0.16)',
-            },
-          },
-        }}
-        MenuListProps={{ sx: { p: 0 } }}
-      >
-        <MenuItem
-          selected
-          onClick={() => {
-            scrollToTop();
-            setNavAnchor(null);
-          }}
-          sx={{
-            gap: 1.5,
-            px: 2.5,
-            py: 1.5,
-            borderRadius: 0,
-            borderLeft: '4px solid #7b8fe6',
-            fontWeight: 900,
-            color: '#6f7fe0',
-            bgcolor: '#eef0ff',
-            '&.Mui-selected': { bgcolor: '#eef0ff' },
-            '&.Mui-selected:hover': { bgcolor: '#e4e8ff' },
-          }}
-        >
-          <HomeOutlinedIcon fontSize="small" />
-          Home
-        </MenuItem>
-        <MenuItem
-          onClick={() => {
-            scrollToNews();
-            setNavAnchor(null);
-          }}
-          sx={{
-            gap: 1.5,
-            px: 2.5,
-            py: 1.5,
-            borderRadius: 0,
-            borderLeft: '4px solid transparent',
-            fontWeight: 600,
-            color: '#5f5a86',
-          }}
-        >
-          <NewspaperOutlinedIcon fontSize="small" />
-          News
-        </MenuItem>
-        <MenuItem
-          onClick={() => {
-            setOpenHistory(true);
-            setNavAnchor(null);
-          }}
-          sx={{
-            gap: 1.5,
-            px: 2.5,
-            py: 1.5,
-            borderRadius: 0,
-            borderLeft: '4px solid transparent',
-            fontWeight: 600,
-            color: '#5f5a86',
-          }}
-        >
-          <HistoryOutlinedIcon fontSize="small" />
-          History
-        </MenuItem>
-        <MenuItem
-          onClick={() => {
-            setOpenProfile(true);
-            setNavAnchor(null);
-          }}
-          sx={{
-            gap: 1.5,
-            px: 2.5,
-            py: 1.5,
-            borderRadius: 0,
-            borderLeft: '4px solid transparent',
-            fontWeight: 600,
-            color: '#5f5a86',
-          }}
-        >
-          <PersonOutlinedIcon fontSize="small" />
-          Profile
-        </MenuItem>
-      </Menu>
+        {/* Mobile navigation menu */}
+        <Collapse in={navOpen} timeout={220} unmountOnExit>
+          <Box
+            sx={{
+              display: { xs: 'block', sm: 'none' },
+              bgcolor: '#fff',
+              borderBottom: '1px solid #f1e3ec',
+              boxShadow: '0 18px 32px rgba(120, 100, 150, 0.14)',
+            }}
+          >
+            <Container maxWidth="lg" sx={{ py: 1.5 }}>
+              <Stack spacing={0.5}>
+                <Button
+                  fullWidth
+                  onClick={() => {
+                    scrollToTop();
+                    setNavOpen(false);
+                  }}
+                  startIcon={<HomeOutlinedIcon />}
+                  sx={{
+                    justifyContent: 'flex-start',
+                    px: 2,
+                    py: 1.1,
+                    borderRadius: 999,
+                    fontWeight: 900,
+                    color: '#6f7fe0',
+                    bgcolor: '#eef0ff',
+                    '&:hover': { bgcolor: '#e4e8ff' },
+                  }}
+                >
+                  Home
+                </Button>
+                <Button
+                  fullWidth
+                  onClick={() => {
+                    scrollToNews();
+                    setNavOpen(false);
+                  }}
+                  startIcon={<NewspaperOutlinedIcon />}
+                  sx={{
+                    justifyContent: 'flex-start',
+                    px: 2,
+                    py: 1.1,
+                    borderRadius: 999,
+                    fontWeight: 600,
+                    color: '#5f5a86',
+                    '&:hover': { bgcolor: '#f8f5fb' },
+                  }}
+                >
+                  News
+                </Button>
+                <Button
+                  fullWidth
+                  onClick={() => {
+                    setOpenHistory(true);
+                    setNavOpen(false);
+                  }}
+                  startIcon={<HistoryOutlinedIcon />}
+                  sx={{
+                    justifyContent: 'flex-start',
+                    px: 2,
+                    py: 1.1,
+                    borderRadius: 999,
+                    fontWeight: 600,
+                    color: '#5f5a86',
+                    '&:hover': { bgcolor: '#f8f5fb' },
+                  }}
+                >
+                  History
+                </Button>
+                <Button
+                  fullWidth
+                  onClick={() => {
+                    setOpenProfile(true);
+                    setNavOpen(false);
+                  }}
+                  startIcon={<PersonOutlinedIcon />}
+                  sx={{
+                    justifyContent: 'flex-start',
+                    px: 2,
+                    py: 1.1,
+                    borderRadius: 999,
+                    fontWeight: 600,
+                    color: '#5f5a86',
+                    '&:hover': { bgcolor: '#f8f5fb' },
+                  }}
+                >
+                  Profile
+                </Button>
+              </Stack>
+            </Container>
+          </Box>
+        </Collapse>
+      </Box>
+      </ClickAwayListener>
 
       {/* Current news top strip */}
       <Box ref={newsRef} sx={{ bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2, scrollMarginTop: '76px' }}>
