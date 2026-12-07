@@ -23,10 +23,14 @@ import AudiotrackIcon from '@mui/icons-material/Audiotrack';
 import CampaignIcon from '@mui/icons-material/Campaign';
 import CloseIcon from '@mui/icons-material/Close';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
+import HistoryOutlinedIcon from '@mui/icons-material/HistoryOutlined';
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import ImageIcon from '@mui/icons-material/Image';
 import LinkIcon from '@mui/icons-material/Link';
 import MenuIcon from '@mui/icons-material/Menu';
 import MovieIcon from '@mui/icons-material/Movie';
+import NewspaperOutlinedIcon from '@mui/icons-material/NewspaperOutlined';
+import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
 import TextFieldsIcon from '@mui/icons-material/TextFields';
 import TipsAndUpdatesIcon from '@mui/icons-material/TipsAndUpdates';
 
@@ -62,6 +66,7 @@ const floatingPopups = [
 function App() {
   const [lineProgress, setLineProgress] = useState(0);
   const timelineRef = useRef(null);
+  const newsRef = useRef(null);
   const [selected, setSelected] = useState('Text');
   const [value, setValue] = useState('');
   const [openResult, setOpenResult] = useState(false);
@@ -90,6 +95,9 @@ function App() {
 
   const activeOption = inputOptions.find((o) => o.key === selected);
   const demoScore = value.trim() ? Math.min(95, 45 + (value.trim().length % 50)) : 0;
+
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  const scrollToNews = () => newsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', position: 'relative', overflowX: 'hidden' }}>
@@ -131,18 +139,20 @@ function App() {
               }}
             >
               <Button
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                onClick={scrollToTop}
                 sx={{ color: '#6f7fe0', fontWeight: 900, bgcolor: '#eef0ff', borderRadius: 999, px: 2 }}
               >
                 Home
               </Button>
               <Button
-                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 2, cursor: 'default' }}
+                onClick={scrollToNews}
+                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 2 }}
               >
                 News
               </Button>
               <Button
-                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 2, cursor: 'default' }}
+                onClick={() => setOpenHistory(true)}
+                sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 2 }}
               >
                 History
               </Button>
@@ -182,30 +192,73 @@ function App() {
         onClose={() => setNavAnchor(null)}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-        slotProps={{ paper: { sx: { mt: 1, borderRadius: 3, minWidth: 180 } } }}
+        slotProps={{
+          paper: {
+            sx: {
+              mt: 1.25,
+              minWidth: 220,
+              p: 0.75,
+              borderRadius: 3,
+              border: '1px solid #f1e3ec',
+              boxShadow: '0 16px 40px rgba(120, 100, 150, 0.16)',
+            },
+          },
+        }}
       >
         <MenuItem
+          selected
           onClick={() => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            scrollToTop();
             setNavAnchor(null);
           }}
+          sx={{
+            gap: 1.5,
+            mx: 0.5,
+            borderRadius: 2,
+            fontWeight: 900,
+            color: '#6f7fe0',
+            bgcolor: '#eef0ff',
+            '&.Mui-selected': { bgcolor: '#eef0ff' },
+            '&.Mui-selected:hover': { bgcolor: '#e4e8ff' },
+          }}
         >
+          <HomeOutlinedIcon fontSize="small" />
           Home
         </MenuItem>
-        <MenuItem onClick={() => setNavAnchor(null)}>News</MenuItem>
-        <MenuItem onClick={() => setNavAnchor(null)}>History</MenuItem>
+        <MenuItem
+          onClick={() => {
+            scrollToNews();
+            setNavAnchor(null);
+          }}
+          sx={{ gap: 1.5, mx: 0.5, borderRadius: 2, fontWeight: 600, color: '#5f5a86' }}
+        >
+          <NewspaperOutlinedIcon fontSize="small" />
+          News
+        </MenuItem>
+        <MenuItem
+          onClick={() => {
+            setOpenHistory(true);
+            setNavAnchor(null);
+          }}
+          sx={{ gap: 1.5, mx: 0.5, borderRadius: 2, fontWeight: 600, color: '#5f5a86' }}
+        >
+          <HistoryOutlinedIcon fontSize="small" />
+          History
+        </MenuItem>
         <MenuItem
           onClick={() => {
             setOpenProfile(true);
             setNavAnchor(null);
           }}
+          sx={{ gap: 1.5, mx: 0.5, borderRadius: 2, fontWeight: 600, color: '#5f5a86' }}
         >
+          <PersonOutlinedIcon fontSize="small" />
           Profile
         </MenuItem>
       </Menu>
 
       {/* Current news top strip */}
-      <Box sx={{ bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2 }}>
+      <Box ref={newsRef} sx={{ bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2, scrollMarginTop: '76px' }}>
         <Container maxWidth="lg">
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} alignItems={{ xs: 'center', md: 'center' }}>
             <Stack direction="row" spacing={1} alignItems="center">
