@@ -25,7 +25,6 @@ const content = {
 
 const floaters = [
   { label: 'Wait... is this real? 🤔', bg: '#ffe7f1', color: '#8a5a72', top: 24, right: -18, rotate: '5deg' },
-  { label: 'Source? Source? 🔍', bg: '#e8fbf3', color: '#4f8a76', top: 210, left: -22, rotate: '-5deg' },
   { label: 'Pause. Check. Share smarter. ✨', bg: '#e7ebff', color: '#5f6fb8', bottom: 28, right: -10, rotate: '3deg' },
 ];
 

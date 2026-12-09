@@ -1,4 +1,4 @@
-import { Box, Button, Chip, Container } from '@mui/material';
+import { Box, Button, Container } from '@mui/material';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import BrandPanel from './BrandPanel';
 import { navigate, ROUTES } from '../../router/hashRoute';
@@ -50,17 +50,6 @@ export default function AuthShell({ mode = 'login', children }) {
           >
             Back to KnowIT
           </Button>
-          <Chip
-            label="🔒 A cosy, demo-only account"
-            size="small"
-            sx={{
-              display: { xs: 'none', sm: 'flex' },
-              bgcolor: '#ffffffcc',
-              color: '#7a7394',
-              fontWeight: 700,
-              border: '1px solid #f0e6f2',
-            }}
-          />
         </Box>
 
         <Box
