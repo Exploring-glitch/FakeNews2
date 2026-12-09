@@ -1,7 +1,5 @@
-import { Box, Button, Container } from '@mui/material';
-import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
+import { Box, Container } from '@mui/material';
 import BrandPanel from './BrandPanel';
-import { navigate, ROUTES } from '../../router/hashRoute';
 
 export default function AuthShell({ mode = 'login', children }) {
   return (
@@ -28,30 +26,6 @@ export default function AuthShell({ mode = 'login', children }) {
       />
 
       <Container maxWidth="lg" sx={{ position: 'relative' }}>
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 2,
-            mb: { xs: 2, md: 3 },
-          }}
-        >
-          <Button
-            onClick={() => navigate(ROUTES.home)}
-            startIcon={<ArrowBackRoundedIcon />}
-            sx={{
-              color: '#6f6a8f',
-              fontWeight: 700,
-              borderRadius: 999,
-              px: 1.5,
-              '&:hover': { bgcolor: '#f4f0f8' },
-            }}
-          >
-            Back to KnowIT
-          </Button>
-        </Box>
-
         <Box
           sx={{
             display: 'grid',
