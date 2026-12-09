@@ -134,7 +134,7 @@ export default function SignupPage() {
                   />
                 }
                 label={
-                  <Typography variant="body2" sx={{ color: '#7a7394' }}>
+                  <Typography component="span" variant="body2" sx={{ color: '#7a7394' }}>
                     I agree to the{' '}
                     <Box
                       component="span"
@@ -146,7 +146,10 @@ export default function SignupPage() {
                         setOpenTerms(true);
                       }}
                       onKeyDown={(event) => {
-                        if (event.key === 'Enter' || event.key === ' ') setOpenTerms(true);
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          setOpenTerms(true);
+                        }
                       }}
                       sx={authInlineLinkSx}
                     >
@@ -184,7 +187,10 @@ export default function SignupPage() {
             tabIndex={0}
             onClick={() => navigate(ROUTES.login)}
             onKeyDown={(event) => {
-              if (event.key === 'Enter' || event.key === ' ') navigate(ROUTES.login);
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                navigate(ROUTES.login);
+              }
             }}
             sx={authInlineLinkSx}
           >

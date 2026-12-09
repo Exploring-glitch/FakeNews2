@@ -116,7 +116,7 @@ export default function LoginPage() {
                     sx={{ color: '#b9aecb', '&.Mui-checked': { color: '#7b8fe6' } }}
                   />
                 }
-                label={<Typography variant="body2" sx={{ color: '#7a7394' }}>Keep me signed in</Typography>}
+                label={<Typography component="span" variant="body2" sx={{ color: '#7a7394' }}>Keep me signed in</Typography>}
               />
               <Button
                 type="button"
@@ -177,7 +177,10 @@ export default function LoginPage() {
         <Typography variant="body2" sx={{ mt: 2.5, textAlign: 'center', color: '#7a7394' }}>
           New to KnowIT?{' '}
           <Box component="span" role="button" tabIndex={0} onClick={() => navigate(ROUTES.signup)} onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') navigate(ROUTES.signup);
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              navigate(ROUTES.signup);
+            }
           }} sx={authInlineLinkSx}>
             Create a free account
           </Box>
