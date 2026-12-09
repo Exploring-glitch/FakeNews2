@@ -310,8 +310,8 @@ function App() {
       {/* Current news top strip */}
       <Box ref={newsRef} sx={{ bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2, scrollMarginTop: '76px' }}>
         <Container maxWidth="lg">
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} alignItems={{ xs: 'center', md: 'center' }}>
-            <Stack direction="row" spacing={1} alignItems="center">
+          <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} sx={{ alignItems: { xs: 'center', md: 'center' } }}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
               <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#ff7fa8', boxShadow: '0 0 0 4px #ffe3ec' }} />
               <Chip icon={<CampaignIcon />} label="Current News" sx={{ bgcolor: '#ffdeea', color: '#8a4f68', fontWeight: 700, width: 'fit-content' }} />
             </Stack>
@@ -493,7 +493,7 @@ function App() {
               />
             </Box>
 
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ sm: 'center' }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ alignItems: { sm: 'center' } }}>
               <Button
                 variant="contained"
                 size="large"
@@ -636,8 +636,7 @@ function App() {
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
             spacing={2.5}
-            alignItems={{ sm: 'center' }}
-            justifyContent="space-between"
+            sx={{ alignItems: { sm: 'center' }, justifyContent: 'space-between' }}
           >
             <Box>
               <Typography
@@ -721,7 +720,7 @@ function App() {
         <DialogTitle sx={{ fontWeight: 800, color: '#c06a8c' }}>Your profile</DialogTitle>
         <DialogContent>
           <Stack spacing={2}>
-            <Stack direction="row" spacing={2} alignItems="center">
+            <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
               <Avatar sx={{ width: 56, height: 56, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 22, fontWeight: 700 }}>
                 {profileInitial}
               </Avatar>

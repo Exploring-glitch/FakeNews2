@@ -8,7 +8,7 @@ export default function PasswordStrength({ value }) {
 
   return (
     <Box sx={{ mt: 0.75 }}>
-      <Stack direction="row" spacing={0.5} alignItems="center">
+      <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
         {Array.from({ length: total }).map((_, index) => (
           <Box
             key={index}
@@ -27,7 +27,7 @@ export default function PasswordStrength({ value }) {
       </Typography>
       <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', columnGap: 1.5, rowGap: 0.4, mt: 0.5 }}>
         {checks.map((check) => (
-          <Stack key={check.key} direction="row" spacing={0.4} alignItems="center">
+          <Stack key={check.key} direction="row" spacing={0.4} sx={{ alignItems: 'center' }}>
             {check.met ? (
               <CheckCircleRoundedIcon sx={{ fontSize: 14, color: '#7fd6b5' }} />
             ) : (

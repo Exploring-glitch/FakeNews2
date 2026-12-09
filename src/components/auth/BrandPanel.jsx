@@ -78,7 +78,7 @@ export default function BrandPanel({ mode = 'login' }) {
       />
 
       <Box sx={{ position: 'relative' }}>
-        <Stack direction="row" spacing={1.5} alignItems="center">
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
           <Box
             sx={{
               width: 46,
@@ -130,7 +130,7 @@ export default function BrandPanel({ mode = 'login' }) {
 
         <Stack spacing={1.25} sx={{ mt: 3 }}>
           {copy.perks.map((perk) => (
-            <Stack key={perk} direction="row" spacing={1.1} alignItems="flex-start">
+            <Stack key={perk} direction="row" spacing={1.1} sx={{ alignItems: 'flex-start' }}>
               <CheckCircleRoundedIcon sx={{ color: '#7fd6b5', fontSize: 20, mt: 0.15 }} />
               <Typography sx={{ color: '#5f5a86', fontWeight: 600, lineHeight: 1.5 }}>{perk}</Typography>
             </Stack>

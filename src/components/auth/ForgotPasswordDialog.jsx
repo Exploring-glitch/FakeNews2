@@ -39,7 +39,7 @@ export default function ForgotPasswordDialog({ open, onClose, defaultEmail = '' 
         <DialogContent>
           {sent ? (
             <Stack spacing={2} sx={{ pt: 0.5 }}>
-              <Stack direction="row" spacing={1.25} alignItems="center">
+              <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
                 <MarkEmailReadOutlinedIcon sx={{ color: '#7fd6b5', fontSize: 34 }} />
                 <Typography sx={{ color: '#5f5a86', fontWeight: 700 }}>
                   Pretend reset link sent!
