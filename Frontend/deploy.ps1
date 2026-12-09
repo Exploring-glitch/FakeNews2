@@ -1,4 +1,5 @@
-# Build the site and publish it to the gh-pages branch (GitHub Pages).
+# Build the frontend and publish it to the gh-pages branch (GitHub Pages).
+# Run this script from the Frontend folder.
 $ErrorActionPreference = "Stop"
 
 $name = git config user.name
@@ -19,10 +20,10 @@ try {
   if ($email) { git config user.email $email }
   git add -A
   git commit -m "deploy: publish site" | Out-Null
-  git remote add origin https://github.com/Exploring-glitch/FakeNews2.git
+  git remote add origin https://github.com/Exploring-glitch/KnowIT.git
   git push -f origin gh-pages
 } finally {
   Pop-Location
 }
 
-Write-Host "Deployed to https://exploring-glitch.github.io/FakeNews2/"
+Write-Host "Deployed to https://exploring-glitch.github.io/KnowIT/"
