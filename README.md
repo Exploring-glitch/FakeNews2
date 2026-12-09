@@ -1,0 +1,44 @@
+# KnowIT
+
+KnowIT is a fake-news awareness project organized as two top-level workspaces.
+
+## Workspaces
+
+| Folder | Purpose |
+| --- | --- |
+| [`Frontend/`](Frontend/README.md) | React + Vite + Material UI app, including the home page and themed login/signup flows. |
+| [`Backend/`](Backend/README.md) | Reserved workspace for the future KnowIT API and server-side services. |
+
+## Quick start
+
+```bash
+cd Frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. The auth pages are available at `#/login` and `#/signup`.
+
+## Demo account
+
+```text
+Email:    demo@knowit.app
+Password: truth123
+```
+
+## Deployment
+
+The frontend builds with the `/KnowIT/` base path for GitHub Pages:
+
+```powershell
+cd Frontend
+.\deploy.ps1
+```
+
+## Repository layout
+
+```text
+KnowIT/
+├── Frontend/   # React app, assets, build and deploy tooling
+└── Backend/    # Backend workspace placeholder
+```

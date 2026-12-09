@@ -1,7 +1,9 @@
-# KnowIT
+# KnowIT Frontend
 
 A playful fake-news awareness app built with React, Vite, and Material UI. KnowIT helps
 readers pause and check a story before sharing it.
+
+This is the frontend workspace of the KnowIT repository. Run all commands in this folder.
 
 ## Pages
 
@@ -32,7 +34,10 @@ You can also click **Fill demo** on the login page.
 
 ## Getting started
 
+From the repository root:
+
 ```bash
+cd Frontend
 npm install
 npm run dev
 ```
@@ -47,3 +52,5 @@ npm run lint     # run Oxlint
 ```
 
 The production build uses the `/KnowIT/` base path for the GitHub Pages project site.
+
+To publish, run `.\deploy.ps1` from this `Frontend` folder.
