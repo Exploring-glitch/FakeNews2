@@ -185,6 +185,7 @@ export default function LoginPage() {
       </Paper>
 
       <ForgotPasswordDialog
+        key={openForgot ? `forgot-${values.email}` : 'forgot-closed'}
         open={openForgot}
         onClose={() => setOpenForgot(false)}
         defaultEmail={values.email}

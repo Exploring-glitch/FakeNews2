@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Alert,
   Box,
@@ -18,13 +18,6 @@ export default function ForgotPasswordDialog({ open, onClose, defaultEmail = '' 
   const [email, setEmail] = useState(defaultEmail);
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-    setEmail(defaultEmail);
-    setError('');
-    setSent(false);
-  }, [open, defaultEmail]);
 
   const handleSubmit = (event) => {
     event.preventDefault();
