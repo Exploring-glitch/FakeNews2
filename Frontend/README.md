@@ -15,7 +15,8 @@ This is the frontend workspace of the KnowIT repository. Run all commands in thi
 
 Authentication is a local-only demo. Sessions are saved in `localStorage`, so the profile
 menu can greet you after a refresh. Nothing is sent to a server. Opening the site while
-signed out starts on the login page; after login or signup you are taken to the home page.
+signed out starts on the login page, and the home page is protected: signed-out visitors
+are redirected to login. After login or signup you are taken to the home page.
 
 ## Demo account
 
