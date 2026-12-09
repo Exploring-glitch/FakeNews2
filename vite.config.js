@@ -5,5 +5,5 @@ import { defineConfig } from 'vite'
 export default defineConfig(({ command }) => ({
   plugins: [react()],
   // GitHub Pages project site is served from /<repo>/
-  base: command === 'build' ? '/FakeNews2/' : '/',
+  base: command === 'build' ? '/KnowIT/' : '/',
 }))
