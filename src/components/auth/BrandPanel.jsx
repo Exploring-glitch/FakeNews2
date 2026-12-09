@@ -44,6 +44,8 @@ export default function BrandPanel({ mode = 'login' }) {
         boxShadow: '0 24px 60px rgba(160, 140, 200, 0.18)',
         p: { xs: 3, sm: 3.5, md: 4.5 },
         minHeight: { md: 580 },
+        width: '100%',
+        order: { xs: 2, md: 1 },
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',

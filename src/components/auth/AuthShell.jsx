@@ -72,7 +72,7 @@ export default function AuthShell({ mode = 'login', children }) {
           }}
         >
           <BrandPanel mode={mode} />
-          <Box sx={{ display: 'flex', alignItems: 'center', minWidth: 0 }}>{children}</Box>
+          <Box sx={{ display: 'flex', alignItems: 'center', minWidth: 0, order: { xs: 1, md: 2 } }}>{children}</Box>
         </Box>
       </Container>
     </Box>
