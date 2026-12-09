@@ -33,6 +33,8 @@ import NewspaperOutlinedIcon from '@mui/icons-material/NewspaperOutlined';
 import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
 import TextFieldsIcon from '@mui/icons-material/TextFields';
 import TipsAndUpdatesIcon from '@mui/icons-material/TipsAndUpdates';
+import { useAuth } from './auth/useAuth';
+import { navigate, ROUTES } from './router/hashRoute';
 
 const newsItems = [
   '🌍 Current: Community groups launch local fact-check drives',
@@ -74,6 +76,19 @@ function App() {
   const [openHistory, setOpenHistory] = useState(false);
   const [openProfile, setOpenProfile] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const profileInitial = user?.name?.trim()?.charAt(0)?.toUpperCase() || 'A';
+
+  const openProfileOrLogin = () => {
+    setNavOpen(false);
+    if (user) setOpenProfile(true);
+    else navigate(ROUTES.login);
+  };
+
+  const handleLogout = () => {
+    logout();
+    setOpenProfile(false);
+  };
 
   useEffect(() => {
     const onScroll = () => {
@@ -158,11 +173,19 @@ function App() {
                 History
               </Button>
               <Button
-                onClick={() => setOpenProfile(true)}
-                startIcon={<Avatar sx={{ width: 28, height: 28, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 12, fontWeight: 700 }}>A</Avatar>}
+                onClick={openProfileOrLogin}
+                startIcon={
+                  user ? (
+                    <Avatar sx={{ width: 28, height: 28, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 12, fontWeight: 700 }}>
+                      {profileInitial}
+                    </Avatar>
+                  ) : (
+                    <PersonOutlinedIcon />
+                  )
+                }
                 sx={{ color: '#5f5a86', fontWeight: 600, borderRadius: 999, px: 1.5, ml: 0.5 }}
               >
-                Profile
+                {user ? user.name.split(' ')[0] : 'Log in'}
               </Button>
             </Box>
 
@@ -181,13 +204,11 @@ function App() {
                 {navOpen ? <CloseIcon /> : <MenuIcon />}
               </IconButton>
               <Avatar
-                onClick={() => {
-                  setOpenProfile(true);
-                  setNavOpen(false);
-                }}
+                onClick={openProfileOrLogin}
+                aria-label={user ? 'Open your profile' : 'Log in'}
                 sx={{ width: 32, height: 32, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}
               >
-                A
+                {user ? profileInitial : <PersonOutlinedIcon sx={{ fontSize: 19 }} />}
               </Avatar>
             </Box>
           </Box>
@@ -265,10 +286,7 @@ function App() {
                 </Button>
                 <Button
                   fullWidth
-                  onClick={() => {
-                    setOpenProfile(true);
-                    setNavOpen(false);
-                  }}
+                  onClick={openProfileOrLogin}
                   startIcon={<PersonOutlinedIcon />}
                   sx={{
                     justifyContent: 'flex-start',
@@ -280,7 +298,7 @@ function App() {
                     '&:hover': { bgcolor: '#f8f5fb' },
                   }}
                 >
-                  Profile
+                  {user ? 'Profile' : 'Log in'}
                 </Button>
               </Stack>
             </Container>
@@ -700,18 +718,30 @@ function App() {
 
       {/* Profile popup */}
       <Dialog open={openProfile} onClose={() => setOpenProfile(false)} PaperProps={{ sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #ffd7e8' } }}>
-        <DialogTitle sx={{ fontWeight: 800, color: '#c06a8c' }}>Sample Profile</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 800, color: '#c06a8c' }}>Your profile</DialogTitle>
         <DialogContent>
-          <Stack direction="row" spacing={2} alignItems="center">
-            <Avatar sx={{ width: 56, height: 56, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 22, fontWeight: 700 }}>A</Avatar>
-            <Box>
-              <Typography fontWeight={800} sx={{ color: '#5f5a86' }}>Alex</Typography>
-              <Typography variant="body2" color="text.secondary">Curious news reader · KnowIT demo user</Typography>
-            </Box>
+          <Stack spacing={2}>
+            <Stack direction="row" spacing={2} alignItems="center">
+              <Avatar sx={{ width: 56, height: 56, bgcolor: '#ffd7e8', color: '#8a5a72', fontSize: 22, fontWeight: 700 }}>
+                {profileInitial}
+              </Avatar>
+              <Box>
+                <Typography fontWeight={800} sx={{ color: '#5f5a86' }}>{user?.name || 'Truth-seeker'}</Typography>
+                <Typography variant="body2" color="text.secondary">{user?.email || 'Not signed in yet'}</Typography>
+              </Box>
+            </Stack>
+            <Alert severity="success" sx={{ borderRadius: 3, bgcolor: '#e8fbf3', color: '#4f8a76' }}>
+              You’re signed in. This demo session stays in your browser.
+            </Alert>
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setOpenProfile(false)} sx={{ color: 'text.secondary' }}>Close</Button>
+          <Button onClick={handleLogout} sx={{ color: '#c06a8c', fontWeight: 700 }}>
+            Log out
+          </Button>
+          <Button onClick={() => setOpenProfile(false)} variant="contained" sx={{ borderRadius: 999, boxShadow: 'none' }}>
+            Close
+          </Button>
         </DialogActions>
       </Dialog>
 
