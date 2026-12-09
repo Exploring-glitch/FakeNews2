@@ -1,30 +1,49 @@
-# FakeNews2
+# KnowIT
 
-A simple React starter app built with Vite and Material UI.
+A playful fake-news awareness app built with React, Vite, and Material UI. KnowIT helps
+readers pause and check a story before sharing it.
 
-## Tech Stack
+## Pages
 
-- React
+- **Home (`#/`)** — check text, links, images, video, or audio with the friendly demo tools.
+- **Log in (`#/login`)** — email/password form, demo autofill, show/hide password, and a
+  forgot-password demo dialog.
+- **Create account (`#/signup`)** — name, email, live password-strength meter, confirmation,
+  and friendly terms.
+
+Authentication is a local-only demo. Sessions are saved in `localStorage`, so the profile
+menu can greet you after a refresh. Nothing is sent to a server.
+
+## Demo account
+
+```text
+Email:    demo@knowit.app
+Password: truth123
+```
+
+You can also click **Fill demo** on the login page.
+
+## Tech stack
+
+- React 19
 - Vite
-- Material UI (MUI)
-- Emotion
+- Material UI (MUI) + Emotion
+- Oxlint
 
-## Getting Started
-
-Install dependencies:
+## Getting started
 
 ```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-Build for production:
+## Scripts
 
 ```bash
-npm run build
+npm run dev      # start the Vite dev server
+npm run build    # production build
+npm run preview  # preview the production build
+npm run lint     # run Oxlint
 ```
+
+The production build uses the `/KnowIT/` base path for the GitHub Pages project site.
