@@ -7,14 +7,15 @@ This is the frontend workspace of the KnowIT repository. Run all commands in thi
 
 ## Pages
 
-- **Home (`#/`)** — check text, links, images, video, or audio with the friendly demo tools.
-- **Log in (`#/login`)** — email/password form, demo autofill, show/hide password, and a
-  forgot-password demo dialog.
+- **Log in (`#/login`)** — the initial page. Email/password form, demo autofill, show/hide
+  password, and a forgot-password demo dialog.
+- **Home (`#/home`)** — check text, links, images, video, or audio with the friendly demo tools.
 - **Create account (`#/signup`)** — name, email, live password-strength meter, confirmation,
   and friendly terms.
 
 Authentication is a local-only demo. Sessions are saved in `localStorage`, so the profile
-menu can greet you after a refresh. Nothing is sent to a server.
+menu can greet you after a refresh. Nothing is sent to a server. Opening the site while
+signed out starts on the login page; after login or signup you are taken to the home page.
 
 ## Demo account
 

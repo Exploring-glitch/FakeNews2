@@ -17,7 +17,8 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The auth pages are available at `#/login` and `#/signup`.
+Open the local URL printed by Vite. The site opens on the login page (`#/login`); after
+logging in you land on the home page (`#/home`). Create an account at `#/signup`.
 
 ## Demo account
 
