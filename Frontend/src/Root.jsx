@@ -1,23 +1,31 @@
 import { useEffect } from 'react';
 import { useHashRoute } from './router/useHashRoute';
-import { ROUTES } from './router/hashRoute';
+import { navigate, ROUTES } from './router/hashRoute';
 import App from './App';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
+import { useAuth } from './auth/useAuth';
 
 const titles = {
+  [ROUTES.root]: 'Log in | KnowIT',
   [ROUTES.login]: 'Log in | KnowIT',
   [ROUTES.signup]: 'Create account | KnowIT',
 };
 
 export default function Root() {
   const route = useHashRoute();
+  const { user } = useAuth();
 
   useEffect(() => {
     document.title = titles[route] || 'KnowIT | Know Its Truth';
-  }, [route]);
 
-  if (route === ROUTES.login) return <LoginPage />;
+    // Opening the site always starts at the login page for signed-out visitors.
+    if (route === ROUTES.root) {
+      navigate(user ? ROUTES.home : ROUTES.login);
+    }
+  }, [route, user]);
+
+  if (route === ROUTES.home || (route === ROUTES.root && user)) return <App />;
   if (route === ROUTES.signup) return <SignupPage />;
-  return <App />;
+  return <LoginPage />;
 }

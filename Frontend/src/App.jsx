@@ -88,6 +88,7 @@ function App() {
   const handleLogout = () => {
     logout();
     setOpenProfile(false);
+    navigate(ROUTES.login);
   };
 
   useEffect(() => {
