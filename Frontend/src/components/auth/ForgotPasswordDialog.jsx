@@ -32,7 +32,7 @@ export default function ForgotPasswordDialog({ open, onClose, defaultEmail = '' 
       onClose={onClose}
       fullWidth
       maxWidth="xs"
-      PaperProps={{ sx: { borderRadius: '22px', p: 1, border: '2px solid #f3deea' } }}
+      slotProps={{ paper: { sx: { borderRadius: '22px', p: 1, border: '2px solid #f3deea' } } }}
     >
       <Box component="form" onSubmit={handleSubmit} noValidate>
         <DialogTitle sx={{ fontWeight: 900, color: '#6f7fe0' }}>Reset your password</DialogTitle>

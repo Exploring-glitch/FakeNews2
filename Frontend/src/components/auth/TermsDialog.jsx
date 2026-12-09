@@ -24,7 +24,7 @@ export default function TermsDialog({ open, onClose }) {
       onClose={onClose}
       fullWidth
       maxWidth="xs"
-      PaperProps={{ sx: { borderRadius: '22px', p: 1, border: '2px solid #e7e1f5' } }}
+      slotProps={{ paper: { sx: { borderRadius: '22px', p: 1, border: '2px solid #e7e1f5' } } }}
     >
       <DialogTitle sx={{ fontWeight: 900, color: '#6f7fe0', display: 'flex', alignItems: 'center', gap: 1 }}>
         <HandshakeOutlinedIcon /> The friendly terms

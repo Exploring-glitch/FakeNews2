@@ -676,7 +676,7 @@ function App() {
       </Box>
 
       {/* Result popup */}
-      <Dialog open={openResult} onClose={() => setOpenResult(false)} PaperProps={{ sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #f3deea' } }}>
+      <Dialog open={openResult} onClose={() => setOpenResult(false)} slotProps={{ paper: { sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #f3deea' } } }}>
         <DialogTitle sx={{ fontWeight: 800, color: '#6f7fe0' }}>
           KnowIT says... 🕵️
         </DialogTitle>
@@ -716,7 +716,7 @@ function App() {
       </Dialog>
 
       {/* Profile popup */}
-      <Dialog open={openProfile} onClose={() => setOpenProfile(false)} PaperProps={{ sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #ffd7e8' } }}>
+      <Dialog open={openProfile} onClose={() => setOpenProfile(false)} slotProps={{ paper: { sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #ffd7e8' } } }}>
         <DialogTitle sx={{ fontWeight: 800, color: '#c06a8c' }}>Your profile</DialogTitle>
         <DialogContent>
           <Stack spacing={2}>
@@ -745,7 +745,7 @@ function App() {
       </Dialog>
 
       {/* History popup */}
-      <Dialog open={openHistory} onClose={() => setOpenHistory(false)} PaperProps={{ sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #e7e1f5' } }}>
+      <Dialog open={openHistory} onClose={() => setOpenHistory(false)} slotProps={{ paper: { sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #e7e1f5' } } }}>
         <DialogTitle sx={{ fontWeight: 800, color: '#6f7fe0' }}>History</DialogTitle>
         <DialogContent>
           <Stack spacing={1.5}>
@@ -767,7 +767,7 @@ function App() {
       </Dialog>
 
       {/* Tip popup */}
-      <Dialog open={openTip} onClose={() => setOpenTip(false)} PaperProps={{ sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #e6ecd8' } }}>
+      <Dialog open={openTip} onClose={() => setOpenTip(false)} slotProps={{ paper: { sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #e6ecd8' } } }}>
         <DialogTitle sx={{ fontWeight: 800, color: '#6b9b7a', display: 'flex', alignItems: 'center', gap: 1 }}>
           <TipsAndUpdatesIcon /> Quick Truth Tip
         </DialogTitle>
