@@ -1,6 +1,7 @@
 export const ROUTES = {
   root: '/',
   home: '/home',
+  history: '/history',
   login: '/login',
   signup: '/signup',
 };
