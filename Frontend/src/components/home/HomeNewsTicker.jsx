@@ -33,6 +33,8 @@ export default function HomeNewsTicker({ articles }) {
       component="section"
       aria-label="Current news ticker"
       sx={{
+        position: 'relative',
+        zIndex: 1,
         bgcolor: '#fff2f7',
         borderBottom: '1px solid #f3d9e7',
         py: 1,
@@ -66,7 +68,7 @@ export default function HomeNewsTicker({ articles }) {
                 height: 9,
                 flexShrink: 0,
                 borderRadius: '50%',
-                bgcolor: '#ff7fa8',
+                bgcolor: '#f06292',
                 boxShadow: '0 0 0 4px #ffe3ec',
               }}
             />
@@ -74,7 +76,7 @@ export default function HomeNewsTicker({ articles }) {
               component="span"
               sx={{
                 bgcolor: '#ffdeea',
-                color: '#8a4f68',
+                color: '#723952',
                 border: '1px solid #f6cadb',
                 borderRadius: 999,
                 px: 1.25,
