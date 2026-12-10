@@ -169,6 +169,10 @@ function App() {
 
         {/* Input section */}
         <Paper
+          id="fact-check"
+          data-fact-check
+          tabIndex={-1}
+          aria-label="KnowIT fact check tool"
           elevation={0}
           sx={{
             p: { xs: 2, sm: 2.5, md: 4 },
@@ -181,6 +185,7 @@ function App() {
             mx: 'auto',
             boxSizing: 'border-box',
             overflow: 'hidden',
+            scrollMarginTop: { xs: '84px', sm: '96px' },
           }}
         >
           <Stack spacing={2.5} sx={{ minWidth: 0 }}>
