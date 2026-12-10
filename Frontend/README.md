@@ -10,6 +10,9 @@ This is the frontend workspace of the KnowIT repository. Run all commands in thi
 - **Log in (`#/login`)** — the initial page. Email/password form, demo autofill, show/hide
   password, and a forgot-password demo dialog.
 - **Home (`#/home`)** — check text, links, images, video, or audio with the friendly demo tools.
+- **News (`#/news`)** — browse curated stories with category filters, local search, a featured
+  story, and full article pages at `#/news/<slug>`. Summaries are written for KnowIT, and every
+  article links to its original report on The Times of India.
 - **History (`#/history`)** — browse sample verification checks with search, content-type,
   result and date filters, pagination, a details dialog, and a friendly empty state.
 - **Create account (`#/signup`)** — name, email, live password-strength meter, confirmation,
@@ -17,12 +20,13 @@ This is the frontend workspace of the KnowIT repository. Run all commands in thi
 
 Authentication is a local-only demo. Sessions are saved in `localStorage`, so the profile
 menu can greet you after a refresh. Nothing is sent to a server. Opening the site while
-signed out starts on the login page, and the home and history pages are protected:
+signed out starts on the login page, and the home, news and history pages are protected:
 signed-out visitors are redirected to login. After login or signup you are taken to the
 home page.
 
-The history page uses local sample data only (`src/data/verificationHistory.js`). It does
-not call an API or connect to a backend.
+The history page uses local sample data only (`src/data/verificationHistory.js`). The news
+page uses local curated data only (`src/data/newsData.js`). Neither calls an API or connects
+to a backend, and news source links open the original publisher page in a new tab.
 
 ## Demo account
 

@@ -18,9 +18,9 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. The site opens on the login page (`#/login`); after
-logging in you land on the home page (`#/home`). The home and history (`#/history`)
-pages are private, so signed-out visitors are redirected to login. Create an account at
-`#/signup`.
+logging in you land on the home page (`#/home`). The home, news (`#/news`) and history
+(`#/history`) pages are private, so signed-out visitors are redirected to login. News
+article pages live at `#/news/<slug>`. Create an account at `#/signup`.
 
 ## Demo account
 
