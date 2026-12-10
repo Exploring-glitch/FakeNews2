@@ -16,7 +16,6 @@ import {
 } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import AudiotrackIcon from '@mui/icons-material/Audiotrack';
-import CampaignIcon from '@mui/icons-material/Campaign';
 import CloseIcon from '@mui/icons-material/Close';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
 import ImageIcon from '@mui/icons-material/Image';
@@ -24,10 +23,11 @@ import LinkIcon from '@mui/icons-material/Link';
 import MovieIcon from '@mui/icons-material/Movie';
 import TextFieldsIcon from '@mui/icons-material/TextFields';
 import TipsAndUpdatesIcon from '@mui/icons-material/TipsAndUpdates';
+import HomeNewsTicker from './components/home/HomeNewsTicker';
 import SiteFooter from './components/site/SiteFooter';
 import SiteNavbar from './components/site/SiteNavbar';
 import { getHomepageNews } from './data/newsData';
-import { navigate, newsArticlePath, ROUTES } from './router/hashRoute';
+import { navigate, ROUTES } from './router/hashRoute';
 
 const homepageNews = getHomepageNews();
 
@@ -93,48 +93,7 @@ function App() {
         onHistory={() => navigate(ROUTES.history)}
       />
 
-      {/* Current news top strip */}
-      <Box sx={{ bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2, scrollMarginTop: '76px' }}>
-        <Container maxWidth="lg">
-          <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} sx={{ alignItems: { xs: 'center', md: 'center' } }}>
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#ff7fa8', boxShadow: '0 0 0 4px #ffe3ec' }} />
-              <Chip icon={<CampaignIcon />} label="Current News" sx={{ bgcolor: '#ffdeea', color: '#8a4f68', fontWeight: 700, width: 'fit-content' }} />
-            </Stack>
-            <Box
-              sx={{
-                display: 'flex',
-                gap: 1,
-                flexWrap: { xs: 'nowrap', md: 'wrap' },
-                overflowX: { xs: 'auto', md: 'visible' },
-                width: '100%',
-                pb: { xs: 0.5, md: 0 },
-                justifyContent: 'flex-start',
-                scrollbarWidth: 'none',
-                '&::-webkit-scrollbar': { display: 'none' },
-              }}
-            >
-              {homepageNews.map((article) => (
-                <Chip
-                  key={article.id}
-                  label={article.homeLabel}
-                  onClick={() => navigate(newsArticlePath(article.slug))}
-                  clickable
-                  aria-label={`Read the full story: ${article.headline}`}
-                  variant="outlined"
-                  sx={{
-                    flexShrink: 0,
-                    bgcolor: '#ffffffcc',
-                    borderColor: '#f2d7e4',
-                    color: 'text.secondary',
-                    '&:hover': { bgcolor: '#ffffff', borderColor: '#ffb8d1', color: '#8a4f68' },
-                  }}
-                />
-              ))}
-            </Box>
-          </Stack>
-        </Container>
-      </Box>
+      <HomeNewsTicker articles={homepageNews} />
 
       <Container maxWidth="lg" sx={{ py: { xs: 5, md: 7 } }}>
         {/* Hero */}
