@@ -37,17 +37,34 @@ export default function HomeNewsTicker({ articles }) {
         borderBottom: '2px dashed #f3c9da',
         py: 1,
         overflow: 'hidden',
+        '@media (max-width: 600px)': { py: 0.75 },
       }}
     >
       <Container maxWidth="lg">
-        <Stack direction="row" spacing={{ xs: 1, sm: 1.5 }} sx={{ alignItems: 'center', minWidth: 0 }}>
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', flexShrink: 0 }}>
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: 'center',
+            minWidth: 0,
+            gap: 1.5,
+            '@media (max-width: 600px)': { gap: 0.5 },
+          }}
+        >
+          <Stack
+            direction="row"
+            sx={{
+              alignItems: 'center',
+              flexShrink: 0,
+              gap: 1,
+              '@media (max-width: 600px)': { gap: 0.5 },
+            }}
+          >
             <Box
               aria-hidden="true"
               sx={{
-                display: { xs: 'none', sm: 'block' },
                 width: 9,
                 height: 9,
+                flexShrink: 0,
                 borderRadius: '50%',
                 bgcolor: '#ff7fa8',
                 boxShadow: '0 0 0 4px #ffe3ec',
@@ -59,13 +76,19 @@ export default function HomeNewsTicker({ articles }) {
                 bgcolor: '#ffdeea',
                 color: '#8a4f68',
                 borderRadius: 999,
-                px: { xs: 1, sm: 1.25 },
+                px: 1.25,
                 py: 0.45,
-                fontSize: { xs: '0.66rem', sm: '0.74rem' },
+                fontSize: '0.74rem',
                 fontWeight: 900,
                 letterSpacing: '0.08em',
                 lineHeight: 1.2,
                 whiteSpace: 'nowrap',
+                '@media (max-width: 600px)': {
+                  px: 0.5,
+                  py: 0.18,
+                  fontSize: '0.58rem',
+                  letterSpacing: '0.03em',
+                },
               }}
             >
               CURRENT NEWS:
@@ -77,7 +100,11 @@ export default function HomeNewsTicker({ articles }) {
               flex: 1,
               minWidth: 0,
               borderLeft: '1px solid #f3c9da',
-              pl: { xs: 1, sm: 1.5 },
+              pl: 1.5,
+              '@media (max-width: 600px)': {
+                borderLeft: 'none',
+                pl: 0.25,
+              },
             }}
           >
             <div className="news-ticker" role="region" aria-label="Scrolling current news headlines">
