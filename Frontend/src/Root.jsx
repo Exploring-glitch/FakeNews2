@@ -9,6 +9,7 @@ import NewsArticlePage from './pages/NewsArticlePage';
 import NewsPage from './pages/NewsPage';
 import PremiumPage from './pages/PremiumPage';
 import SignupPage from './pages/SignupPage';
+import VerificationResultPage from './pages/VerificationResultPage';
 import { getNewsArticleBySlug } from './data/newsData';
 import { useAuth } from './auth/useAuth';
 
@@ -21,6 +22,7 @@ const titles = {
   [ROUTES.history]: 'History | KnowIT',
   [ROUTES.about]: 'About Us | KnowIT',
   [ROUTES.premium]: 'Go Premium | KnowIT',
+  [ROUTES.verificationResult]: 'Verification Result | KnowIT',
 };
 
 export default function Root() {
@@ -45,6 +47,7 @@ export default function Root() {
         route === ROUTES.news ||
         route === ROUTES.about ||
         route === ROUTES.premium ||
+        route === ROUTES.verificationResult ||
         articleSlug) &&
       !user
     ) {
@@ -55,6 +58,7 @@ export default function Root() {
 
   if (route === ROUTES.about && user) return <AboutPage />;
   if (route === ROUTES.premium && user) return <PremiumPage />;
+  if (route === ROUTES.verificationResult && user) return <VerificationResultPage />;
   if (route === ROUTES.history && user) return <HistoryPage />;
   if (route === ROUTES.news && user) return <NewsPage />;
   if (articleSlug && user) return <NewsArticlePage slug={articleSlug} />;
