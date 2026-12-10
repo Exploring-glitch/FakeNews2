@@ -6,7 +6,7 @@ KnowIT is a fake-news awareness project organized as two top-level workspaces.
 
 | Folder | Purpose |
 | --- | --- |
-| [`Frontend/`](Frontend/README.md) | React + Vite + Material UI app, including the home page and themed login/signup flows. |
+| [`Frontend/`](Frontend/README.md) | React + Vite + Material UI app, including the home, news, history and about pages plus themed login/signup flows. |
 | [`Backend/`](Backend/README.md) | Reserved workspace for the future KnowIT API and server-side services. |
 
 ## Quick start
@@ -18,9 +18,9 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. The site opens on the login page (`#/login`); after
-logging in you land on the home page (`#/home`). The home, news (`#/news`) and history
-(`#/history`) pages are private, so signed-out visitors are redirected to login. News
-article pages live at `#/news/<slug>`. Create an account at `#/signup`.
+logging in you land on the home page (`#/home`). The home, news (`#/news`), history
+(`#/history`) and about (`#/about`) pages are private, so signed-out visitors are redirected
+to login. News article pages live at `#/news/<slug>`. Create an account at `#/signup`.
 
 ## Demo account
 
