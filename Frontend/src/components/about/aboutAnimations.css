@@ -1,0 +1,81 @@
+.about-float {
+  animation: about-float 6s ease-in-out infinite;
+}
+
+.about-float--slow {
+  animation-duration: 8.5s;
+  animation-delay: 0.6s;
+}
+
+.about-pop {
+  animation: about-pop 0.7s ease both;
+}
+
+.about-pop--delay-1 {
+  animation-delay: 0.12s;
+}
+
+.about-pop--delay-2 {
+  animation-delay: 0.24s;
+}
+
+.about-pulse {
+  animation: about-pulse 4s ease-in-out infinite;
+}
+
+.about-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(150, 130, 180, 0.14);
+}
+
+@keyframes about-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes about-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes about-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-float,
+  .about-pop,
+  .about-pulse {
+    animation: none;
+  }
+
+  .about-lift:hover {
+    transform: none;
+  }
+}
