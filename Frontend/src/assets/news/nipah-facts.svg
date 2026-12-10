@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8fbf3"/>
+      <stop offset="55%" stop-color="#eaf8ff"/>
+      <stop offset="100%" stop-color="#fff7e2"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="26" flood-color="#6f9a90" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="120" cy="90" r="185" fill="#ffffff" opacity="0.46"/>
+  <circle cx="1085" cy="590" r="220" fill="#ffffff" opacity="0.4"/>
+  <g filter="url(#shadow)" transform="translate(600 335)">
+    <circle cx="-220" cy="-90" r="88" fill="#ffe7f1" stroke="#ff9ec2" stroke-width="6"/>
+    <g fill="#ff9ec2">
+      <circle cx="-220" cy="-178" r="10"/><circle cx="-150" cy="-140" r="9"/><circle cx="-290" cy="-140" r="9"/>
+      <circle cx="-260" cy="-20" r="9"/><circle cx="-180" cy="-30" r="10"/><circle cx="-290" cy="-60" r="8"/>
+    </g>
+    <circle cx="-220" cy="-90" r="46" fill="#fff7fb"/>
+    <circle cx="-220" cy="-90" r="18" fill="#ff9ec2" opacity="0.75"/>
+    <circle cx="240" cy="100" r="68" fill="#fff7e2" stroke="#ffd28f" stroke-width="6"/>
+    <g fill="#ffd28f">
+      <circle cx="240" cy="22" r="8"/><circle cx="308" cy="100" r="8"/><circle cx="172" cy="100" r="8"/>
+      <circle cx="290" cy="160" r="8"/><circle cx="190" cy="40" r="7"/><circle cx="292" cy="42" r="7"/>
+    </g>
+    <path d="M0 -165 L120 -112 L120 8 C120 95 63 150 0 182 C-63 150 -120 95 -120 8 L-120 -112 Z" fill="#ffffff" stroke="#7fd6b5" stroke-width="8"/>
+    <path d="M-50 15 L-12 53 L58 -30" fill="none" stroke="#4f8a76" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(-30 -70)" fill="#5f5a86">
+      <circle cx="-48" cy="0" r="15" fill="#eef0ff"/>
+      <circle cx="0" cy="-22" r="15" fill="#eef0ff"/>
+      <circle cx="48" cy="0" r="15" fill="#eef0ff"/>
+      <path d="M-48 15 C-30 38 -14 38 0 20 C14 38 30 38 48 15" fill="none" stroke="#5f5a86" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
