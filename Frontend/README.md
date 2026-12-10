@@ -10,6 +10,8 @@ This is the frontend workspace of the KnowIT repository. Run all commands in thi
 - **Log in (`#/login`)** — the initial page. Email/password form, demo autofill, show/hide
   password, and a forgot-password demo dialog.
 - **Home (`#/home`)** — check text, links, images, video, or audio with the friendly demo tools.
+  A compact current-news ticker scrolls the curated headlines in a single line; hover or keyboard
+  focus pauses it, and the reduced-motion preference disables the animation.
 - **News (`#/news`)** — browse curated stories with category filters, local search, a featured
   story, and full article pages at `#/news/<slug>`. Summaries are written for KnowIT, and every
   article links to its original report on The Times of India.
