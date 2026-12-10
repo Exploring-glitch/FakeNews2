@@ -136,6 +136,18 @@ function App() {
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', position: 'relative', overflowX: 'hidden' }}>
+      <Box
+        aria-hidden="true"
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          background:
+            'radial-gradient(circle at 8% 6%, rgba(231, 235, 255, 0.9) 0%, rgba(231, 235, 255, 0) 38%), radial-gradient(circle at 92% 10%, rgba(255, 231, 241, 0.85) 0%, rgba(255, 231, 241, 0) 36%), radial-gradient(circle at 50% 100%, rgba(232, 251, 243, 0.65) 0%, rgba(232, 251, 243, 0) 42%)',
+        }}
+      />
+
       <SiteNavbar
         activePage="home"
         onHome={scrollToTop}
@@ -145,18 +157,7 @@ function App() {
 
       <HomeNewsTicker articles={homepageNews} />
 
-      <Box
-        aria-hidden="true"
-        sx={{
-          position: 'absolute',
-          inset: 0,
-          pointerEvents: 'none',
-          background:
-            'radial-gradient(circle at 8% 6%, rgba(231, 235, 255, 0.9) 0%, rgba(231, 235, 255, 0) 38%), radial-gradient(circle at 92% 10%, rgba(255, 231, 241, 0.85) 0%, rgba(255, 231, 241, 0) 36%), radial-gradient(circle at 50% 100%, rgba(232, 251, 243, 0.65) 0%, rgba(232, 251, 243, 0) 42%)',
-        }}
-      />
-
-      <Container maxWidth="lg" sx={{ position: 'relative', py: { xs: 3.5, sm: 5, md: 6 } }}>
+      <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, py: { xs: 3.5, sm: 5, md: 6 } }}>
         {/* Hero */}
         <Box sx={{ position: 'relative', textAlign: 'center', mb: { xs: 3.5, md: 4.5 }, px: { md: 10 } }}>
           {/* Decorative popup elements around hero */}
