@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useHashRoute } from './router/useHashRoute';
 import { matchNewsArticle, navigate, ROUTES } from './router/hashRoute';
 import App from './App';
+import AboutPage from './pages/AboutPage';
 import HistoryPage from './pages/HistoryPage';
 import LoginPage from './pages/LoginPage';
 import NewsArticlePage from './pages/NewsArticlePage';
@@ -17,6 +18,7 @@ const titles = {
   [ROUTES.home]: 'Home | KnowIT',
   [ROUTES.news]: 'News | KnowIT',
   [ROUTES.history]: 'History | KnowIT',
+  [ROUTES.about]: 'About Us | KnowIT',
 };
 
 export default function Root() {
@@ -35,12 +37,20 @@ export default function Root() {
     // Opening the site always starts at the login page for signed-out visitors.
     if (route === ROUTES.root) {
       navigate(user ? ROUTES.home : ROUTES.login);
-    } else if ((route === ROUTES.home || route === ROUTES.history || route === ROUTES.news || articleSlug) && !user) {
-      // Home, news and history are private: signed-out visitors are sent to login.
+    } else if (
+      (route === ROUTES.home ||
+        route === ROUTES.history ||
+        route === ROUTES.news ||
+        route === ROUTES.about ||
+        articleSlug) &&
+      !user
+    ) {
+      // Home, news, history and about are private: signed-out visitors are sent to login.
       navigate(ROUTES.login);
     }
   }, [article, articleSlug, route, user]);
 
+  if (route === ROUTES.about && user) return <AboutPage />;
   if (route === ROUTES.history && user) return <HistoryPage />;
   if (route === ROUTES.news && user) return <NewsPage />;
   if (articleSlug && user) return <NewsArticlePage slug={articleSlug} />;
