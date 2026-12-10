@@ -18,6 +18,7 @@ import {
 import CloseIcon from '@mui/icons-material/Close';
 import HistoryOutlinedIcon from '@mui/icons-material/HistoryOutlined';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import MenuIcon from '@mui/icons-material/Menu';
 import NewspaperOutlinedIcon from '@mui/icons-material/NewspaperOutlined';
 import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
@@ -44,7 +45,7 @@ const mobileNavSx = (isActive) => ({
   '&:hover': { bgcolor: isActive ? '#e4e8ff' : '#f8f5fb' },
 });
 
-export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHistory }) {
+export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHistory, onAbout }) {
   const { user, logout } = useAuth();
   const [openProfile, setOpenProfile] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
@@ -53,6 +54,7 @@ export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHist
   const goHome = onHome || (() => navigate(ROUTES.home));
   const goNews = onNews || (() => navigate(ROUTES.news));
   const goHistory = onHistory || (() => navigate(ROUTES.history));
+  const goAbout = onAbout || (() => navigate(ROUTES.about));
 
   const openProfileOrLogin = () => {
     setNavOpen(false);
@@ -125,6 +127,13 @@ export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHist
                   sx={desktopNavSx(activePage === 'history')}
                 >
                   History
+                </Button>
+                <Button
+                  onClick={goAbout}
+                  aria-current={activePage === 'about' ? 'page' : undefined}
+                  sx={desktopNavSx(activePage === 'about')}
+                >
+                  About Us
                 </Button>
                 <Button
                   onClick={openProfileOrLogin}
@@ -212,6 +221,17 @@ export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHist
                     sx={mobileNavSx(activePage === 'history')}
                   >
                     History
+                  </Button>
+                  <Button
+                    fullWidth
+                    onClick={() => {
+                      goAbout();
+                      setNavOpen(false);
+                    }}
+                    startIcon={<InfoOutlinedIcon />}
+                    sx={mobileNavSx(activePage === 'about')}
+                  >
+                    About Us
                   </Button>
                   <Button
                     fullWidth
