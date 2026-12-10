@@ -1,36 +1,49 @@
 import { useEffect } from 'react';
 import { useHashRoute } from './router/useHashRoute';
-import { navigate, ROUTES } from './router/hashRoute';
+import { matchNewsArticle, navigate, ROUTES } from './router/hashRoute';
 import App from './App';
 import HistoryPage from './pages/HistoryPage';
 import LoginPage from './pages/LoginPage';
+import NewsArticlePage from './pages/NewsArticlePage';
+import NewsPage from './pages/NewsPage';
 import SignupPage from './pages/SignupPage';
+import { getNewsArticleBySlug } from './data/newsData';
 import { useAuth } from './auth/useAuth';
 
 const titles = {
   [ROUTES.root]: 'Log in | KnowIT',
   [ROUTES.login]: 'Log in | KnowIT',
   [ROUTES.signup]: 'Create account | KnowIT',
+  [ROUTES.home]: 'Home | KnowIT',
+  [ROUTES.news]: 'News | KnowIT',
   [ROUTES.history]: 'History | KnowIT',
 };
 
 export default function Root() {
   const route = useHashRoute();
   const { user } = useAuth();
+  const articleSlug = matchNewsArticle(route);
+  const article = articleSlug ? getNewsArticleBySlug(articleSlug) : null;
 
   useEffect(() => {
-    document.title = titles[route] || 'KnowIT | Know Its Truth';
+    if (articleSlug) {
+      document.title = article ? `${article.headline} | KnowIT` : 'Story not found | KnowIT';
+    } else {
+      document.title = titles[route] || 'KnowIT | Know Its Truth';
+    }
 
     // Opening the site always starts at the login page for signed-out visitors.
     if (route === ROUTES.root) {
       navigate(user ? ROUTES.home : ROUTES.login);
-    } else if ((route === ROUTES.home || route === ROUTES.history) && !user) {
-      // The home and history pages are private: signed-out visitors are sent to login.
+    } else if ((route === ROUTES.home || route === ROUTES.history || route === ROUTES.news || articleSlug) && !user) {
+      // Home, news and history are private: signed-out visitors are sent to login.
       navigate(ROUTES.login);
     }
-  }, [route, user]);
+  }, [article, articleSlug, route, user]);
 
   if (route === ROUTES.history && user) return <HistoryPage />;
+  if (route === ROUTES.news && user) return <NewsPage />;
+  if (articleSlug && user) return <NewsArticlePage slug={articleSlug} />;
   if (route === ROUTES.home && user) return <App />;
   if (route === ROUTES.signup) return <SignupPage />;
   return <LoginPage />;
