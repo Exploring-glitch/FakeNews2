@@ -5,6 +5,7 @@ export const ROUTES = {
   history: '/history',
   about: '/about',
   premium: '/premium',
+  verificationResult: '/verification-result',
   login: '/login',
   signup: '/signup',
 };
