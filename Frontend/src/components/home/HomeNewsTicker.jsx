@@ -33,8 +33,8 @@ export default function HomeNewsTicker({ articles }) {
       component="section"
       aria-label="Current news ticker"
       sx={{
-        bgcolor: '#fff0f7',
-        borderBottom: '2px dashed #f3c9da',
+        bgcolor: '#fff2f7',
+        borderBottom: '1px solid #f3d9e7',
         py: 1,
         overflow: 'hidden',
         '@media (max-width: 600px)': { py: 0.75 },
@@ -75,18 +75,19 @@ export default function HomeNewsTicker({ articles }) {
               sx={{
                 bgcolor: '#ffdeea',
                 color: '#8a4f68',
+                border: '1px solid #f6cadb',
                 borderRadius: 999,
                 px: 1.25,
-                py: 0.45,
-                fontSize: '0.74rem',
+                py: 0.4,
+                fontSize: '0.72rem',
                 fontWeight: 900,
-                letterSpacing: '0.08em',
+                letterSpacing: '0.07em',
                 lineHeight: 1.2,
                 whiteSpace: 'nowrap',
                 '@media (max-width: 600px)': {
-                  px: 0.5,
-                  py: 0.18,
-                  fontSize: '0.58rem',
+                  px: 0.65,
+                  py: 0.22,
+                  fontSize: '0.6rem',
                   letterSpacing: '0.03em',
                 },
               }}
