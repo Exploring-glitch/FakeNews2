@@ -4,6 +4,7 @@ export const ROUTES = {
   news: '/news',
   history: '/history',
   about: '/about',
+  premium: '/premium',
   login: '/login',
   signup: '/signup',
 };

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none" role="img">
+  <defs>
+    <linearGradient id="premium-card" x1="168" y1="102" x2="474" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEF0FF" />
+      <stop offset="0.55" stop-color="#FFE7F1" />
+      <stop offset="1" stop-color="#E8FBF3" />
+    </linearGradient>
+    <linearGradient id="premium-crown" x1="268" y1="188" x2="374" y2="292" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7B8FE6" />
+      <stop offset="1" stop-color="#FF9EC2" />
+    </linearGradient>
+    <linearGradient id="premium-shield" x1="270" y1="292" x2="376" y2="398" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8FD3FF" />
+      <stop offset="1" stop-color="#7FD6B5" />
+    </linearGradient>
+    <filter id="premium-shadow" x="86" y="40" width="470" height="456" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#8A7AA8" flood-opacity="0.18" />
+    </filter>
+    <filter id="premium-soft" x="406" y="70" width="192" height="150" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#8A7AA8" flood-opacity="0.14" />
+    </filter>
+    <filter id="premium-soft2" x="58" y="326" width="196" height="146" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#8A7AA8" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <ellipse cx="320" cy="268" rx="252" ry="212" fill="#F6F0FF" opacity="0.72" />
+  <ellipse cx="462" cy="150" rx="118" ry="98" fill="#FFE7F1" opacity="0.8" />
+  <ellipse cx="164" cy="394" rx="126" ry="104" fill="#E8FBF3" opacity="0.9" />
+  <circle cx="320" cy="262" r="214" stroke="#DCE1FB" stroke-width="2" stroke-dasharray="7 12" />
+
+  <g filter="url(#premium-shadow)" transform="rotate(-7 320 266)">
+    <rect x="196" y="82" width="254" height="356" rx="34" fill="url(#premium-card)" stroke="#FFFFFF" stroke-width="6" />
+    <rect x="218" y="104" width="210" height="312" rx="24" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2" stroke-dasharray="5 9" />
+
+    <circle cx="256" cy="144" r="18" fill="#FFFFFF" />
+    <path d="M256 134.5L259.4 141.4L267 142.5L261.5 147.8L262.8 155.3L256 151.7L249.2 155.3L250.5 147.8L245 142.5L252.6 141.4L256 134.5Z" fill="#7B8FE6" />
+
+    <text x="284" y="142" fill="#6F7FE0" font-family="Trebuchet MS, Poppins, Arial, sans-serif" font-size="17" font-weight="800" letter-spacing="2.6">PREMIUM</text>
+    <rect x="284" y="150" width="104" height="6" rx="3" fill="#FFFFFF" opacity="0.9" />
+
+    <path d="M268 210L283 195L298 208L320 182L342 208L357 195L372 210V232C372 244.15 362.15 254 350 254H290C277.85 254 268 244.15 268 232V210Z" fill="url(#premium-crown)" />
+    <circle cx="283" cy="196" r="5" fill="#FFF7E2" />
+    <circle cx="320" cy="183" r="5" fill="#FFF7E2" />
+    <circle cx="357" cy="196" r="5" fill="#FFF7E2" />
+    <rect x="285" y="218" width="70" height="7" rx="3.5" fill="#FFFFFF" opacity="0.72" />
+
+    <path d="M320 274L360 288V318C360 341 343 359 320 368C297 359 280 341 280 318V288L320 274Z" fill="url(#premium-shield)" stroke="#FFFFFF" stroke-width="5" />
+    <path d="M302 318L314 330L339 303" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+
+    <rect x="238" y="388" width="170" height="14" rx="7" fill="#FFFFFF" opacity="0.92" />
+    <rect x="238" y="388" width="112" height="14" rx="7" fill="#7B8FE6" opacity="0.4" />
+  </g>
+
+  <g filter="url(#premium-soft)">
+    <rect x="432" y="96" width="142" height="104" rx="24" fill="#FFFFFF" stroke="#F1E8F5" stroke-width="2" />
+    <rect x="450" y="116" width="36" height="36" rx="12" fill="#FFF7E2" />
+    <path d="M468 124L471 131L478.5 132L473 137L474.4 144.5L468 141L461.6 144.5L463 137L457.5 132L465 131L468 124Z" fill="#C9A15A" />
+    <rect x="496" y="120" width="56" height="9" rx="4.5" fill="#6F7FE0" opacity="0.85" />
+    <rect x="496" y="136" width="40" height="7" rx="3.5" fill="#B7B0CC" />
+    <rect x="450" y="164" width="100" height="8" rx="4" fill="#F1E8F5" />
+    <rect x="450" y="178" width="70" height="8" rx="4" fill="#F1E8F5" />
+  </g>
+
+  <g filter="url(#premium-soft2)">
+    <rect x="76" y="348" width="148" height="108" rx="24" fill="#FFFFFF" stroke="#F1E8F5" stroke-width="2" />
+    <circle cx="104" cy="376" r="13" fill="#E8FBF3" />
+    <path d="M98 376L102.5 380.5L111 371.5" stroke="#4F8A76" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="126" y="369" width="62" height="8" rx="4" fill="#6F7FE0" opacity="0.8" />
+    <circle cx="104" cy="408" r="13" fill="#EEF0FF" />
+    <path d="M98 408L102.5 412.5L111 403.5" stroke="#6F7FE0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="126" y="401" width="52" height="8" rx="4" fill="#B7B0CC" />
+    <circle cx="104" cy="440" r="13" fill="#FFE7F1" />
+    <path d="M98 440L102.5 444.5L111 435.5" stroke="#B84D72" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="126" y="433" width="58" height="8" rx="4" fill="#B7B0CC" />
+  </g>
+
+  <path d="M120 152L124.8 162.2L135 167L124.8 171.8L120 182L115.2 171.8L105 167L115.2 162.2L120 152Z" fill="#FFD28F" />
+  <path d="M528 286L532 294.6L540.6 298.6L532 302.6L528 311.2L524 302.6L515.4 298.6L524 294.6L528 286Z" fill="#FF9EC2" />
+  <path d="M516 214L519 219.6L524.6 222.6L519 225.6L516 231.2L513 225.6L507.4 222.6L513 219.6L516 214Z" fill="#8FD3FF" />
+  <path d="M162 258L165.4 264.4L171.8 267.8L165.4 271.2L162 277.6L158.6 271.2L152.2 267.8L158.6 264.4L162 258Z" fill="#7FD6B5" />
+  <circle cx="556" cy="396" r="8" fill="#FFD7E8" />
+  <circle cx="98" cy="236" r="6" fill="#DCE1FB" />
+  <circle cx="514" cy="62" r="10" fill="#E8FBF3" />
+</svg>

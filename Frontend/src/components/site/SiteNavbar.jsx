@@ -22,6 +22,7 @@ import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import MenuIcon from '@mui/icons-material/Menu';
 import NewspaperOutlinedIcon from '@mui/icons-material/NewspaperOutlined';
 import PersonOutlinedIcon from '@mui/icons-material/PersonOutlined';
+import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRounded';
 import { useAuth } from '../../auth/useAuth';
 import { navigate, ROUTES } from '../../router/hashRoute';
 
@@ -45,7 +46,7 @@ const mobileNavSx = (isActive) => ({
   '&:hover': { bgcolor: isActive ? '#e4e8ff' : '#f8f5fb' },
 });
 
-export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHistory, onAbout }) {
+export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHistory, onAbout, onPremium }) {
   const { user, logout } = useAuth();
   const [openProfile, setOpenProfile] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
@@ -55,6 +56,7 @@ export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHist
   const goNews = onNews || (() => navigate(ROUTES.news));
   const goHistory = onHistory || (() => navigate(ROUTES.history));
   const goAbout = onAbout || (() => navigate(ROUTES.about));
+  const goPremium = onPremium || (() => navigate(ROUTES.premium));
 
   const openProfileOrLogin = () => {
     setNavOpen(false);
@@ -105,6 +107,11 @@ export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHist
                   gap: 0.5,
                   flexWrap: 'wrap',
                   ml: 'auto',
+                  '@media (min-width: 600px) and (max-width: 699px)': {
+                    gap: 0.25,
+                    '& .MuiButton-root': { px: 1, minWidth: 0 },
+                    '& .MuiButton-startIcon': { mr: 0.5 },
+                  },
                 }}
               >
                 <Button
@@ -134,6 +141,22 @@ export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHist
                   sx={desktopNavSx(activePage === 'about')}
                 >
                   About Us
+                </Button>
+                <Button
+                  onClick={goPremium}
+                  aria-current={activePage === 'premium' ? 'page' : undefined}
+                  startIcon={<WorkspacePremiumRoundedIcon sx={{ fontSize: 18 }} />}
+                  sx={{
+                    ...desktopNavSx(activePage === 'premium'),
+                    px: 1.6,
+                    color: activePage === 'premium' ? '#6f7fe0' : '#a06286',
+                    bgcolor: activePage === 'premium' ? '#eef0ff' : '#fff0f7',
+                    border: '1px solid',
+                    borderColor: activePage === 'premium' ? '#dce1fb' : '#f3d9e7',
+                    '&:hover': { bgcolor: activePage === 'premium' ? '#e4e8ff' : '#ffe7f1' },
+                  }}
+                >
+                  Go Premium
                 </Button>
                 <Button
                   onClick={openProfileOrLogin}
@@ -232,6 +255,22 @@ export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHist
                     sx={mobileNavSx(activePage === 'about')}
                   >
                     About Us
+                  </Button>
+                  <Button
+                    fullWidth
+                    onClick={() => {
+                      goPremium();
+                      setNavOpen(false);
+                    }}
+                    startIcon={<WorkspacePremiumRoundedIcon />}
+                    aria-current={activePage === 'premium' ? 'page' : undefined}
+                    sx={{
+                      ...mobileNavSx(activePage === 'premium'),
+                      color: activePage === 'premium' ? '#6f7fe0' : '#a06286',
+                      bgcolor: activePage === 'premium' ? '#eef0ff' : '#fff0f7',
+                    }}
+                  >
+                    Go Premium
                   </Button>
                   <Button
                     fullWidth

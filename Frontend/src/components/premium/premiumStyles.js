@@ -1,0 +1,59 @@
+export const premiumSectionPaperSx = {
+  p: { xs: 2.25, sm: 3.25, md: 4.5 },
+  borderRadius: { xs: '18px', sm: '24px', md: '28px' },
+  border: '1px solid #f0e6f2',
+  bgcolor: '#ffffff',
+  boxShadow: '0 16px 40px rgba(180, 150, 200, 0.1)',
+  overflow: 'hidden',
+};
+
+export const premiumSectionChipSx = {
+  mb: 1.75,
+  bgcolor: '#eef0ff',
+  color: '#5f6bb0',
+  fontWeight: 700,
+};
+
+export const premiumSectionTitleSx = {
+  color: '#6f7fe0',
+  fontWeight: 900,
+  fontSize: { xs: '1.6rem', sm: '2rem', md: '2.4rem' },
+  lineHeight: 1.15,
+};
+
+export const premiumSectionLeadSx = {
+  mt: 1.25,
+  color: '#7a7394',
+  lineHeight: 1.75,
+  fontSize: { xs: '0.98rem', md: '1.04rem' },
+};
+
+export const premiumSoftCardSx = {
+  borderRadius: '20px',
+  border: '1px solid #ffffff',
+  boxShadow: '0 8px 20px rgba(150, 130, 180, 0.08)',
+};
+
+export const premiumPrimaryCtaSx = {
+  borderRadius: 999,
+  px: { xs: 3, sm: 3.5 },
+  py: 1.1,
+  fontWeight: 800,
+  boxShadow: '0 14px 28px rgba(123, 143, 230, 0.28)',
+  background: 'linear-gradient(90deg, #7b8fe6, #ff9ec2)',
+  '&:hover': {
+    background: 'linear-gradient(90deg, #6f7fe0, #ff8fb6)',
+    boxShadow: '0 16px 32px rgba(123, 143, 230, 0.34)',
+  },
+};
+
+export const premiumOutlineCtaSx = {
+  borderRadius: 999,
+  px: { xs: 3, sm: 3.5 },
+  py: 1.1,
+  fontWeight: 800,
+  borderColor: '#d9cdea',
+  color: '#6f7fe0',
+  bgcolor: '#ffffff',
+  '&:hover': { borderColor: '#b9a9e8', bgcolor: '#f8f5fb' },
+};
