@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  Alert,
   Box,
   Button,
   Chip,
@@ -28,6 +27,7 @@ import SiteFooter from './components/site/SiteFooter';
 import SiteNavbar from './components/site/SiteNavbar';
 import { getHomepageNews } from './data/newsData';
 import { navigate, ROUTES } from './router/hashRoute';
+import { buildSubmissionResult, saveVerificationResult } from './router/verificationResultStore';
 
 const homepageNews = getHomepageNews();
 
@@ -58,7 +58,7 @@ function App() {
   const timelineRef = useRef(null);
   const [selected, setSelected] = useState('Text');
   const [value, setValue] = useState('');
-  const [openResult, setOpenResult] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [openTip, setOpenTip] = useState(false);
 
   useEffect(() => {
@@ -80,7 +80,21 @@ function App() {
   }, []);
 
   const activeOption = inputOptions.find((o) => o.key === selected);
-  const demoScore = value.trim() ? Math.min(95, 45 + (value.trim().length % 50)) : 0;
+
+  const handleCheckTruth = () => {
+    if (!value.trim()) {
+      setSubmitError('Please enter text, a link, or details to verify before continuing.');
+      return;
+    }
+    setSubmitError('');
+    saveVerificationResult(
+      buildSubmissionResult({
+        inputType: selected,
+        content: value,
+      }),
+    );
+    navigate(ROUTES.verificationResult);
+  };
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -210,7 +224,10 @@ function App() {
                 {inputOptions.map((option) => (
                   <Button
                     key={option.key}
-                    onClick={() => setSelected(option.key)}
+                    onClick={() => {
+                      setSelected(option.key);
+                      if (submitError) setSubmitError('');
+                    }}
                     startIcon={option.icon}
                     variant={selected === option.key ? 'contained' : 'outlined'}
                     sx={{
@@ -239,7 +256,12 @@ function App() {
                 multiline
                 minRows={4}
                 value={value}
-                onChange={(e) => setValue(e.target.value)}
+                onChange={(e) => {
+                  setValue(e.target.value);
+                  if (submitError) setSubmitError('');
+                }}
+                error={Boolean(submitError)}
+                helperText={submitError || undefined}
                 placeholder={activeOption?.placeholder}
                 sx={{
                   minWidth: 0,
@@ -256,7 +278,7 @@ function App() {
               <Button
                 variant="contained"
                 size="large"
-                onClick={() => setOpenResult(true)}
+                onClick={handleCheckTruth}
                 sx={{
                   borderRadius: { xs: '10px', sm: 999 },
                   px: 3,
@@ -431,46 +453,6 @@ function App() {
       </Container>
 
       <SiteFooter />
-
-      {/* Result popup */}
-      <Dialog open={openResult} onClose={() => setOpenResult(false)} slotProps={{ paper: { sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #f3deea' } } }}>
-        <DialogTitle sx={{ fontWeight: 800, color: '#6f7fe0' }}>
-          KnowIT says... 🕵️
-        </DialogTitle>
-        <DialogContent>
-          <Stack spacing={2}>
-            <Alert severity="info" sx={{ borderRadius: 3, bgcolor: '#eef5ff' }}>
-              This is a demo result. No real fact-checking happened (yet!).
-            </Alert>
-            <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>
-              <strong>Input type:</strong> {selected}
-              <br />
-              <strong>Your input:</strong> {value.trim() ? value : 'Nothing entered yet — but that’s okay!'}
-            </Typography>
-            <Paper elevation={0} sx={{ p: 2, bgcolor: '#f6fffb', borderRadius: 3, border: '1px solid #d8efe4' }}>
-              <Typography fontWeight={800} sx={{ color: '#5f9a84' }}>Truth Vibe Meter: {demoScore}%</Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-                {demoScore === 0
-                  ? 'Pop something in and KnowIT will give a playful demo score.'
-                  : demoScore > 70
-                    ? 'Looks calm and friendly! Still verify with a trusted source.'
-                    : 'Hmm... feels a bit spicy. Better double-check this one!'}
-              </Typography>
-            </Paper>
-            <Paper elevation={0} sx={{ p: 2, bgcolor: '#fff7fb', borderRadius: 3, border: '1px dashed #f0cddd' }}>
-              <Typography fontWeight={700} sx={{ color: '#c06a8c' }}>Friendly reminder:</Typography>
-              <Typography variant="body2" color="text.secondary">
-                Always double-check with trusted sources before believing or sharing news.
-              </Typography>
-            </Paper>
-          </Stack>
-        </DialogContent>
-        <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setOpenResult(false)} variant="contained" sx={{ borderRadius: 999, boxShadow: 'none' }}>
-            Got it!
-          </Button>
-        </DialogActions>
-      </Dialog>
 
       {/* Tip popup */}
       <Dialog open={openTip} onClose={() => setOpenTip(false)} slotProps={{ paper: { sx: { borderRadius: { xs: '16px', sm: 5 }, p: 1, border: '2px solid #e6ecd8' } } }}>
