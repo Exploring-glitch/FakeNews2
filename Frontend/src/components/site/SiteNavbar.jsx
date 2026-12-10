@@ -51,7 +51,7 @@ export default function SiteNavbar({ activePage = 'home', onHome, onNews, onHist
   const profileInitial = user?.name?.trim()?.charAt(0)?.toUpperCase() || 'A';
 
   const goHome = onHome || (() => navigate(ROUTES.home));
-  const goNews = onNews || (() => navigate(ROUTES.home));
+  const goNews = onNews || (() => navigate(ROUTES.news));
   const goHistory = onHistory || (() => navigate(ROUTES.history));
 
   const openProfileOrLogin = () => {

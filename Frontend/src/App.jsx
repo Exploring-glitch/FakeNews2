@@ -26,14 +26,10 @@ import TextFieldsIcon from '@mui/icons-material/TextFields';
 import TipsAndUpdatesIcon from '@mui/icons-material/TipsAndUpdates';
 import SiteFooter from './components/site/SiteFooter';
 import SiteNavbar from './components/site/SiteNavbar';
-import { navigate, ROUTES } from './router/hashRoute';
+import { getHomepageNews } from './data/newsData';
+import { navigate, newsArticlePath, ROUTES } from './router/hashRoute';
 
-const newsItems = [
-  '🌍 Current: Community groups launch local fact-check drives',
-  '🗳️ Current: Election claims trend online — verify before sharing',
-  '📱 Current: Viral video sparks debate over edited clips',
-  '📰 Current: Readers choose trusted sources over flashy headlines',
-];
+const homepageNews = getHomepageNews();
 
 const inputOptions = [
   { key: 'Text', label: 'Text', icon: <TextFieldsIcon fontSize="small" />, placeholder: 'Paste a news text or headline here...', color: '#e7ebff' },
@@ -60,7 +56,6 @@ const floatingPopups = [
 function App() {
   const [lineProgress, setLineProgress] = useState(0);
   const timelineRef = useRef(null);
-  const newsRef = useRef(null);
   const [selected, setSelected] = useState('Text');
   const [value, setValue] = useState('');
   const [openResult, setOpenResult] = useState(false);
@@ -88,19 +83,18 @@ function App() {
   const demoScore = value.trim() ? Math.min(95, 45 + (value.trim().length % 50)) : 0;
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-  const scrollToNews = () => newsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', position: 'relative', overflowX: 'hidden' }}>
       <SiteNavbar
         activePage="home"
         onHome={scrollToTop}
-        onNews={scrollToNews}
+        onNews={() => navigate(ROUTES.news)}
         onHistory={() => navigate(ROUTES.history)}
       />
 
       {/* Current news top strip */}
-      <Box ref={newsRef} sx={{ bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2, scrollMarginTop: '76px' }}>
+      <Box sx={{ bgcolor: '#fff0f7', borderBottom: '2px dashed #f3c9da', py: 1.2, scrollMarginTop: '76px' }}>
         <Container maxWidth="lg">
           <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.5} sx={{ alignItems: { xs: 'center', md: 'center' } }}>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
@@ -120,12 +114,21 @@ function App() {
                 '&::-webkit-scrollbar': { display: 'none' },
               }}
             >
-              {newsItems.map((item) => (
+              {homepageNews.map((article) => (
                 <Chip
-                  key={item}
-                  label={item}
+                  key={article.id}
+                  label={article.homeLabel}
+                  onClick={() => navigate(newsArticlePath(article.slug))}
+                  clickable
+                  aria-label={`Read the full story: ${article.headline}`}
                   variant="outlined"
-                  sx={{ bgcolor: '#ffffffcc', borderColor: '#f2d7e4', color: 'text.secondary' }}
+                  sx={{
+                    flexShrink: 0,
+                    bgcolor: '#ffffffcc',
+                    borderColor: '#f2d7e4',
+                    color: 'text.secondary',
+                    '&:hover': { bgcolor: '#ffffff', borderColor: '#ffb8d1', color: '#8a4f68' },
+                  }}
                 />
               ))}
             </Box>

@@ -86,7 +86,7 @@ export default function HistoryPage() {
 
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', position: 'relative', overflowX: 'hidden' }}>
-      <SiteNavbar activePage="history" onHome={goHome} onNews={goHome} />
+      <SiteNavbar activePage="history" onHome={goHome} onNews={() => navigate(ROUTES.news)} />
 
       <Box
         aria-hidden="true"
