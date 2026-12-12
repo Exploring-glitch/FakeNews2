@@ -200,6 +200,16 @@ export function buildSubmissionResult({
   const contentType = normalizeInputType(inputType);
   const trimmedContent = typeof content === 'string' ? content.trim() : '';
 
+  const matchedRecord = findHistoryRecordForSubmission(trimmedContent);
+  if (matchedRecord) {
+    return buildHistoryMatchedResult(matchedRecord, {
+      content: trimmedContent,
+      fileName,
+      previewUrl,
+      mediaMimeType,
+    });
+  }
+
   return {
     id: `submission-${Date.now()}`,
     isDemo: true,
