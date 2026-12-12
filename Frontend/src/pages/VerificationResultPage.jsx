@@ -60,7 +60,9 @@ export default function VerificationResultPage() {
             <SupportingSourcesSection sources={result.sources} />
             <VerificationActions />
 
-            {(result.sourceKind === 'sample-history' || result.sourceKind === 'sample-demo') && (
+            {(result.sourceKind === 'sample-history' ||
+              result.sourceKind === 'sample-demo' ||
+              result.sourceKind === 'history-match') && (
               <Box sx={{ textAlign: 'center' }}>
                 <Button
                   size="small"
