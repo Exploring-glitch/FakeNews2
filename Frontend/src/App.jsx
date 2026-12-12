@@ -316,7 +316,7 @@ function App() {
                       }}
                       aria-pressed={isSelected}
                       startIcon={option.icon}
-                      variant={isSelected ? 'contained' : 'outlined'}
+                      variant="outlined"
                       sx={{
                         minHeight: 40,
                         borderRadius: 999,
