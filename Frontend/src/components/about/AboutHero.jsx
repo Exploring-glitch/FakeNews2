@@ -152,9 +152,6 @@ export default function AboutHero({ onStartFactCheck }) {
             component="img"
             src={heroIllustration}
             alt="A document being checked with a magnifying glass, an AI chip, a verified shield and fact or myth speech bubbles."
-            width={640}
-            height={520}
-            decoding="async"
             className="about-float"
             sx={{
               position: 'relative',
