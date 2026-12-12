@@ -1,4 +1,5 @@
 import { historyRecords } from '../data/verificationHistory';
+import { findHistoryRecordForSubmission } from '../data/historyMatching';
 
 const STORAGE_KEY = 'knowit_latest_verification_result';
 
@@ -121,6 +122,68 @@ function buildSubmissionLimitations(contentType) {
   }
 
   return limitations;
+}
+
+const HISTORY_RESULT_SUMMARY = {
+  Verified: 'This submission matches a genuine record in KnowIT’s hardcoded history dataset.',
+  False: 'This submission matches a fake record in KnowIT’s hardcoded history dataset.',
+  Misleading: 'This submission matches a misleading record in KnowIT’s hardcoded history dataset.',
+  Unverified: 'This submission matches a history record that still needs independent confirmation.',
+};
+
+/**
+ * Reuses a hardcoded history record as the verification result so a matching
+ * submission shows the same verdict, confidence, content, and source that the
+ * history page already lists for that record.
+ */
+export function buildHistoryMatchedResult(record, submission = {}) {
+  if (!record) return null;
+
+  const verdict = normalizeVerdict(record.result);
+  const confidence = typeof record.confidence === 'number' ? record.confidence : null;
+  const resultLabel = record.result || 'Sample result';
+  const confidenceLabel = confidence === null ? 'no confidence score' : `${confidence}% confidence`;
+
+  return {
+    id: `submission-${Date.now()}`,
+    isDemo: true,
+    sourceKind: 'history-match',
+    matchedHistoryId: record.id,
+    checkedAt: record.checkedAt,
+    contentType: normalizeInputType(record.contentType),
+    verdict,
+    verdictSummary: `${HISTORY_RESULT_SUMMARY[verdict]} History result: ${resultLabel} (${confidenceLabel}).`,
+    confidence,
+    submitted: {
+      content: record.originalContent || record.preview,
+      fileName: submission.fileName || null,
+      previewUrl: submission.previewUrl || null,
+      mediaMimeType: submission.mediaMimeType || null,
+      originLabel: record.source || null,
+    },
+    analysis: {
+      explanation: record.originalContent || record.preview,
+      observations: [
+        `Matched hardcoded history record ${record.id}: ${record.preview}.`,
+        `The recorded history result is ${resultLabel} with ${confidenceLabel}.`,
+        record.source ? `Recorded sample origin: ${record.source}.` : 'Recorded from KnowIT’s sample verification history.',
+      ],
+      supportingPoints: [
+        `Exact match found in KnowIT’s history dataset, so the same result is reused: ${resultLabel}.`,
+      ],
+      limitations: [
+        'This result comes from KnowIT’s hardcoded demonstration history, not from a live verification service.',
+        'External citation links are not included in the sample history dataset.',
+      ],
+    },
+    sources: [],
+    matchedSubmission: {
+      content: typeof submission.content === 'string' ? submission.content : '',
+      fileName: submission.fileName || null,
+      previewUrl: submission.previewUrl || null,
+      mediaMimeType: submission.mediaMimeType || null,
+    },
+  };
 }
 
 /**
