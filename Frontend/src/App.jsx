@@ -33,11 +33,11 @@ import { buildSubmissionResult, saveVerificationResult } from './router/verifica
 const homepageNews = getHomepageNews();
 
 const inputOptions = [
-  { key: 'Text', label: 'Text', icon: <TextFieldsIcon fontSize="small" />, placeholder: 'Paste a news text or headline here...', color: '#e7ebff', accentColor: '#5f6fb8', borderColor: '#d4dcff' },
-  { key: 'Video', label: 'Video', icon: <MovieIcon fontSize="small" />, placeholder: 'Paste a video link or video title...', color: '#ffe7f1', accentColor: '#b84d72', borderColor: '#ffd0e2' },
-  { key: 'Audio', label: 'Audio', icon: <AudiotrackIcon fontSize="small" />, placeholder: 'Paste an audio link or describe the audio clip...', color: '#fff7e2', accentColor: '#a8894f', borderColor: '#ffe4b5' },
-  { key: 'Images/Screenshot', label: 'Images/Screenshot', icon: <ImageIcon fontSize="small" />, placeholder: 'Paste image/screenshot link or describe it...', color: '#e8fbf3', accentColor: '#4f8a76', borderColor: '#c9eddd' },
-  { key: 'Link', label: 'Link', icon: <LinkIcon fontSize="small" />, placeholder: 'Paste a news link here...', color: '#eaf8ff', accentColor: '#5f7ea6', borderColor: '#cbe9f8' },
+  { key: 'Text', label: 'Text', icon: <TextFieldsIcon fontSize="small" />, placeholder: 'Paste a news text or headline here...', color: '#e7ebff', hoverColor: '#cdd6ff', accentColor: '#5f6fb8', borderColor: '#d4dcff' },
+  { key: 'Video', label: 'Video', icon: <MovieIcon fontSize="small" />, placeholder: 'Paste a video link or video title...', color: '#ffe7f1', hoverColor: '#ffc9de', accentColor: '#b84d72', borderColor: '#ffd0e2' },
+  { key: 'Audio', label: 'Audio', icon: <AudiotrackIcon fontSize="small" />, placeholder: 'Paste an audio link or describe the audio clip...', color: '#fff7e2', hoverColor: '#ffeab0', accentColor: '#a8894f', borderColor: '#ffe4b5' },
+  { key: 'Images/Screenshot', label: 'Images/Screenshot', icon: <ImageIcon fontSize="small" />, placeholder: 'Paste image/screenshot link or describe it...', color: '#e8fbf3', hoverColor: '#c6f0e0', accentColor: '#4f8a76', borderColor: '#c9eddd' },
+  { key: 'Link', label: 'Link', icon: <LinkIcon fontSize="small" />, placeholder: 'Paste a news link here...', color: '#eaf8ff', hoverColor: '#c7ebfb', accentColor: '#5f7ea6', borderColor: '#cbe9f8' },
 ];
 
 const checkTypes = [
