@@ -3,6 +3,8 @@
  * demonstration history dataset.
  */
 
+import { historyRecords } from './verificationHistory';
+
 /**
  * Normalizes text so comparisons ignore case, punctuation, accents, and
  * repeated whitespace. "Farmers’ market" and "farmers market" match.
@@ -47,4 +49,58 @@ export function normalizeComparableUrl(value) {
   } catch {
     return '';
   }
+}
+
+function buildRecordMatchKeys(record) {
+  const keys = new Set();
+
+  const addText = (value) => {
+    const normalized = normalizeMatchText(value);
+    if (normalized) keys.add(normalized);
+  };
+
+  const addUrl = (value) => {
+    const normalized = normalizeComparableUrl(value);
+    if (normalized) keys.add(normalized);
+  };
+
+  addText(record.preview);
+  addText(record.originalContent);
+  addUrl(record.preview);
+  extractUrls(record.originalContent).forEach(addUrl);
+
+  return keys;
+}
+
+/**
+ * Finds the hardcoded history record whose preview, full content, or URL
+ * matches the submitted value exactly (ignoring case, punctuation, URL
+ * protocol, "www.", and trailing slashes).
+ */
+export function findHistoryRecordForSubmission(content) {
+  if (typeof content !== 'string') return null;
+  const trimmed = content.trim();
+  if (!trimmed) return null;
+
+  const submissionKeys = new Set();
+
+  const normalizedText = normalizeMatchText(trimmed);
+  if (normalizedText) submissionKeys.add(normalizedText);
+
+  const normalizedUrl = normalizeComparableUrl(trimmed);
+  if (normalizedUrl) submissionKeys.add(normalizedUrl);
+
+  extractUrls(trimmed)
+    .map((url) => normalizeComparableUrl(url))
+    .filter(Boolean)
+    .forEach((url) => submissionKeys.add(url));
+
+  if (submissionKeys.size === 0) return null;
+
+  return (
+    historyRecords.find((record) => {
+      const recordKeys = buildRecordMatchKeys(record);
+      return [...submissionKeys].some((key) => recordKeys.has(key));
+    }) || null
+  );
 }
