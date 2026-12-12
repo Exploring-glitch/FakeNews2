@@ -334,6 +334,10 @@ function App() {
                           borderColor: option.borderColor,
                           boxShadow: isSelected ? '0 8px 18px rgba(123, 143, 230, 0.32)' : '0 4px 12px rgba(180, 150, 200, 0.12)',
                         },
+                        '&.Mui-focusVisible': {
+                          bgcolor: option.hoverColor,
+                          borderColor: option.borderColor,
+                        },
                       }}
                     >
                       {option.label}
