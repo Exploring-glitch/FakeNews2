@@ -75,4 +75,15 @@ const unmatched = buildSubmissionResult({
 check(unmatched.matchedHistoryId === undefined, 'Unrelated submissions should not reuse a history record.');
 check(unmatched.verdict === 'Unverified', 'Unrelated submissions should stay Unverified.');
 
+const unrelatedArticleWithCitation = buildSubmissionResult({
+  inputType: 'Text',
+  content:
+    'My unrelated cooking article happens to cite https://www.bbc.com/news/health-community-vaccination-drive as one example.',
+});
+
+check(
+  unrelatedArticleWithCitation.matchedHistoryId === undefined,
+  'Long text that merely contains a history URL should not reuse that record.',
+);
+
 console.log(`Verified ${historyRecords.length} history records with ${checks} assertions.`);
