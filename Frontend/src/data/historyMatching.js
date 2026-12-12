@@ -3,7 +3,7 @@
  * demonstration history dataset.
  */
 
-import { historyRecords } from './verificationHistory';
+import { historyRecords } from './verificationHistory.js';
 
 /**
  * Normalizes text so comparisons ignore case, punctuation, accents, and

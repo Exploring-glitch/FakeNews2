@@ -1,5 +1,5 @@
-import { historyRecords } from '../data/verificationHistory';
-import { findHistoryRecordForSubmission } from '../data/historyMatching';
+import { historyRecords } from '../data/verificationHistory.js';
+import { findHistoryRecordForSubmission } from '../data/historyMatching.js';
 
 const STORAGE_KEY = 'knowit_latest_verification_result';
 
