@@ -330,8 +330,8 @@ function App() {
                         boxShadow: isSelected ? '0 6px 16px rgba(123, 143, 230, 0.28)' : 'none',
                         transition: 'transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease',
                         '&:hover': {
-                          bgcolor: isSelected ? '#6b80dd' : option.color,
-                          borderColor: isSelected ? '#6b80dd' : option.accentColor,
+                          bgcolor: option.hoverColor,
+                          borderColor: option.borderColor,
                           boxShadow: isSelected ? '0 8px 18px rgba(123, 143, 230, 0.32)' : '0 4px 12px rgba(180, 150, 200, 0.12)',
                         },
                       }}
