@@ -326,7 +326,7 @@ function App() {
                         fontWeight: isSelected ? 800 : 700,
                         borderColor: option.borderColor,
                         bgcolor: isSelected ? option.hoverColor : option.color,
-                        color: isSelected ? '#ffffff' : option.accentColor,
+                        color: option.accentColor,
                         boxShadow: isSelected ? '0 6px 16px rgba(123, 143, 230, 0.28)' : 'none',
                         transition: 'transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease',
                         '&:hover': {
