@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Accordion,
   AccordionDetails,
@@ -14,6 +15,8 @@ import { premiumSectionPaperSx } from './premiumStyles';
 import './premiumAnimations.css';
 
 export default function FaqSection() {
+  const [expandedFaq, setExpandedFaq] = useState(premiumFaqs[0]?.question ?? false);
+
   return (
     <Paper elevation={0} component="section" aria-labelledby="faq-heading" sx={{ ...premiumSectionPaperSx, mt: { xs: 3, md: 4 } }}>
       <PremiumSectionHeading
@@ -28,7 +31,8 @@ export default function FaqSection() {
         {premiumFaqs.map((faq, index) => (
           <Accordion
             key={faq.question}
-            defaultExpanded={index === 0}
+            expanded={expandedFaq === faq.question}
+            onChange={(event, isOpening) => setExpandedFaq(isOpening ? faq.question : false)}
             disableGutters
             elevation={0}
             sx={{
