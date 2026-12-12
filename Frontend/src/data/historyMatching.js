@@ -90,11 +90,6 @@ export function findHistoryRecordForSubmission(content) {
   const normalizedUrl = normalizeComparableUrl(trimmed);
   if (normalizedUrl) submissionKeys.add(normalizedUrl);
 
-  extractUrls(trimmed)
-    .map((url) => normalizeComparableUrl(url))
-    .filter(Boolean)
-    .forEach((url) => submissionKeys.add(url));
-
   if (submissionKeys.size === 0) return null;
 
   return (
